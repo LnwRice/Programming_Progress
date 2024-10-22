@@ -35,7 +35,8 @@ void run(int index) {
 
 int main() {
 	
-	n = 4;
+	//n = 4;
+	scanf("%d", &n);
 	run(0);
 	
 	return 0;
