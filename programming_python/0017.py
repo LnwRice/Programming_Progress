@@ -1,0 +1,5 @@
+x = input().split()
+x = list(map(int, x))
+x.sort()
+#print(x)
+print(x[0] * x[2])
