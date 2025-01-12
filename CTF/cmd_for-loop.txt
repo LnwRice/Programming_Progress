@@ -1,0 +1,6 @@
+cmd for loop
+for i in `ls files`; do echo ${i}; done
+for i in `ls files`; do ./decrypt.sh files/${i}; done
+
+//./decrypt.sh files/<file>.
+./decrypt.sh files/

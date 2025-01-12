@@ -1,0 +1,5 @@
+username: 61646d696e5f68616c6631
+(HEX)-> admin_half1
+password: 5a6d78685a3374716457357062334a66626d56304d56396b5a4445774e6a514b
+(HEX)-> ZmxhZ3tqdW5pb3JfbmV0MV9kZDEwNjQK
+(base64)-> flag{junior_net1_dd1064
