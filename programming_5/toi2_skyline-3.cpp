@@ -7,7 +7,7 @@ struct LINE {
 	int h;
 	int y;
 };
-struct LINE line[MAX], d;
+struct LINE line[MAX], tmp[MAX], d;
 
 int queue[MAX], len;
 
@@ -58,11 +58,11 @@ void heap_down(int index) {
 }
 
 int is_better_than(int a, int b) {
-	if(struct[a].x < struct[b].x) return 1;
-	else if(struct[a].x > struct[b].x) return 0;
-	else if(struct[a].h < struct[b].h) return 1;
-	else if(struct[a].h > struct[b].h) return 0;
-	else if(struct[a].y < struct[b].y) return 1;
+	if(line[a].x < line[b].x) return 1;
+	else if(line[a].x > line[b].x) return 0;
+	else if(line[a].h < line[b].h) return 1;
+	else if(line[a].h > line[b].h) return 0;
+	else if(line[a].y < line[b].y) return 1;
 	return 0;
 }
 
@@ -95,6 +95,38 @@ void heapify() {
 	}
 }
 
+void merge(int start, int end) {
+	int i, j, k, mid = (start + end) / 2;
+	if(mid <= start) return;
+	merge(start, mid);
+	merge(mid, end);
+	
+	for(i = start, j = mid, k = start; i < mid && j < end; k++) {
+		if(is_better_than(i, j)) {
+			tmp[k] = line[i];
+			i++;
+		}
+		else {
+			tmp[k] = line[j];
+			j++;
+		}
+	}
+	while(i < mid) {
+		tmp[k] = line[i];
+		i++;
+		k++;
+	}
+	while(j < end) {
+		tmp[k] = line[j];
+		k++;
+		j++;
+	}
+	
+	for(i = start; i < end; i++) {
+		line[i] = tmp[i];
+	}
+}
+
 int main() {
 	
 	int i, j, k, n;
@@ -103,7 +135,34 @@ int main() {
 	for(i = 0; i < n; i++) {
 		scanf("%d %d %d", &line[i].x, &line[i].h, &line[i].y);
 	}
-	heapify();
+	merge(0, n);
+	
+	for(i = 0; i < n; i++) {
+		printf("%d %d %d\n", line[i].x, line[i].h, line[i].y);
+	}
 	
 	return 0;
 }
+
+/*/*
+2
+1 11 5
+2 6 7
+
+1 11 5 6 7 0
+
+
+
+8
+1 11 5
+2 6 7
+12 7 16
+14 3 25
+19 18 22
+3 13 9
+23 13 29
+24 4 28
+
+1 11 3 13 9 0 12 7 16 3 19 18 22 3 23 13 29 0
+
+/**/
