@@ -22,6 +22,8 @@ char find_(char str) {
             return i + 'A';
         }
     }
+    //while(1);
+    
     return NULL;
 }
 
@@ -49,6 +51,9 @@ int main() {
 
     for(i = 0; i < n; i++) {
         c = find_(c);
+        if(c == NULL) {
+            return 0;
+        }
     }
     printf("%c", c);
 
