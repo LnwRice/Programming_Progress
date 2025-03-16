@@ -136,10 +136,13 @@ int main() {
 		scanf("%d %d %d", &line[i].x, &line[i].h, &line[i].y);
 	}
 	merge(0, n);
-	
+	/*/*
 	for(i = 0; i < n; i++) {
 		printf("%d %d %d\n", line[i].x, line[i].h, line[i].y);
 	}
+	/**/
+
+	
 	
 	return 0;
 }

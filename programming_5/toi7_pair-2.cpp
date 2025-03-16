@@ -21,6 +21,12 @@ void show() {
     printf("\n");
 }
 
+void swap(int* a, int* b) {
+    int c = *a;
+    *a = *b;
+    *b = c;
+}
+
 void merge(int start, int end) {
     int i, j, k, l, c, mid = (start + end) / 2;
     if(mid <= start) {
@@ -37,11 +43,13 @@ void merge(int start, int end) {
         else {
             tmp[k] = pair[j];
             printf("%d %d %d\n", k, j, ans);
-            //ans += abs(k - j) * pair[j];
-            c = find_max(j, k);
-            for(l = find_min(j, k); l <= c; l++) {
+            /*/*/
+            ans += (j - k) * pair[j];
+            for(l = k; l < j; l++) {
                 ans += pair[l];
             }
+            //swap(&pair[j], &pair[k]);
+            /**/
             j++;
         }
     }
@@ -60,8 +68,8 @@ void merge(int start, int end) {
         pair[i] = tmp[i];
     }
 
-    show();
     printf("%d\n", ans);
+    show();
 }
 
 int main() {
