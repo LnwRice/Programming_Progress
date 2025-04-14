@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "IOI10_quality-2.cpp"
+#include "IOI10_quality-4-no-comment.cpp"
 
 static int R,C,H,W,Q[3001][3001],i,j,ans;
 int main(){

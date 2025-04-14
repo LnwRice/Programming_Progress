@@ -1,4 +1,5 @@
 #include "quality.h"
+#include <vector>
 
 void merge(int start, int end, int* arr, int* tmp) {
 	int i, j, k, mid = (start + end) / 2;
@@ -32,12 +33,13 @@ void merge(int start, int end, int* arr, int* tmp) {
 
 int rectangle(int R, int C, int H, int W, int Q[3001][3001]) {
 
-	int i, j, k, l, t = (H*W)/2, m = 2000000024;
+	const int MAX = 100012, MAX_INT = 2000000024;
+	int i, j, k, l, t = (H*W)/2, m = MAX_INT;
 	//int *tmp, *arr;
 	//tmp = (int *)malloc(9000001 * sizeof(int));
 	//arr = (int *)malloc(9000001 * sizeof(int));
 
-	int tmp[9000012], arr[9000012], len = 0, c;
+	int tmp[MAX], arr[MAX], len = 0, c;
 	/*/*
 	for(k = 0; k < H; k++) {
 		for(l = 0; l < W; j++) {
