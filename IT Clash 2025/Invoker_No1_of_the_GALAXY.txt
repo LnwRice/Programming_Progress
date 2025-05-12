@@ -1,0 +1,30 @@
+Sample Testcases
+Input :
+QQQRWWWRSD
+Output :
+E.M.P, COLD SNAP
+
+Input :
+EEERS
+Output :
+SUN STRIKE
+
+Input :
+QQRS
+Output :
+EZ MID
+
+Input :
+EEERSS
+Output :
+CATACLYSM BOOM !!!
+
+Input :
+QQQREEERSDWQRS
+Output :
+SUN STRIKE, COLD SNAP, DEFEANING BLAST
+
+Input :
+EEERSSS
+Output :
+CATACLYSM BOOM !!!, SUN STRIKE

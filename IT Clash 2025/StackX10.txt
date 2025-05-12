@@ -1,0 +1,60 @@
+Sample Testcases
+Input :
+4 
+4
+s1 push 16
+s1 push 20
+s1 push 8
+s1 push 5
+copy s1 -
+s2 print -
+end
+Output :
+| 5  |
+| 8  |
+| 20 |
+| 16 |
+
+Input :
+6
+6
+s1 pop -
+s2 pop -
+s1 push 10
+s1 push 15
+s1 push 5
+s2 push 7
+s2 push 3
+s2 push 12
+exchange - -
+s1 print -
+s2 print -
+end
+Output :
+underflow
+underflow
+| 12 |
+| 7  |
+| 3  |
+| 15 |
+| 10 |
+| 5  |
+
+Input :
+5
+5
+s1 push 10
+s1 push 11
+s1 push 12
+s1 push 13
+s1 push 14
+s1 push 15
+s1 print -
+end
+Output :
+overflow
+| 14 |
+| 13 |
+| 12 |
+| 11 |
+| 10 |

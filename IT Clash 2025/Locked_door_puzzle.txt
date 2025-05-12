@@ -1,0 +1,40 @@
+Sample Testcases
+Input :
+KAJDJ
+LOSER
+05:00
+Output :
+31
+04:29
+
+Input :
+KAJDK
+LOSER
+00:29
+Output :
+You don't make it in time!!!
+LOSEQ
+
+Input :
+ADJSDWE
+CORRECT
+01:00
+Output :
+40
+00:20
+
+Input :
+WOPKDLVNM
+HALLOWEEN
+00:58
+Output :
+You don't make it in time!!!
+HALLOWDNM
+
+Input :
+MOISU
+GOODS
+00:24
+Output :
+You don't make it in time!!!
+GOODT

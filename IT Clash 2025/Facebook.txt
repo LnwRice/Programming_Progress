@@ -1,0 +1,63 @@
+Sample Testcases
+Input :
+Armin Arlelt <-> Eren Jaeger
+Eren Jaeger <-> Mikasa Ackermann
+Annie Leonhart <-> Porco Galliard
+Levi Ackermann <-> Mikasa Ackermann
+Erwin Smith <-> Armin Arlelt
+Eren Jaeger <-> Erwin Smith
+Porco Galliard <-> Falco Grice
+Porco Galliard <-> Eren Jaeger
+Levi Ackermann <-> Falco Grice
+Erwin Smith <-> Levi Ackermann
+Mikasa Ackermann <-> Erwin Smith
+Mikasa Ackermann <-> Eren Jaeger
+Levi Ackermann ? Eren Jaeger
+Output :
+Erwin Smith
+Mikasa Ackermann
+
+Input :
+Armin Arlelt <-> Eren Jaeger
+Eren Jaeger <-> Mikasa Ackermann
+Annie Leonhart <-> Porco Galliard
+Levi Ackermann <-> Mikasa Ackermann
+Erwin Smith <-> Armin Arlelt
+Eren Jaeger <-> Erwin Smith
+Porco Galliard <-> Falco Grice
+Porco Galliard <-> Eren Jaeger
+Levi Ackermann <-> Falco Grice
+Erwin Smith <-> Levi Ackermann
+Mikasa Ackermann <-> Erwin Smith
+Porco Galliard ? Falco Grice
+Output :
+No mutual friend
+
+Input :
+Puwarit sooyoung Jeong <-> Preenun Chayakul
+Kittipis Phengcham <-> Puwarit sooyoung Jeong
+Witchayagorn Nakngam <-> Pongsatorn Kitjetnee
+Kacha Thanaphitak <-> Puwarit sooyoung Jeong
+Alisala Tunleng <-> Pattarathida Khunthula
+Siravit Homchean <-> Saharat Rattanachai
+Nutthawat Chotpanjawong <-> Witchayagorn Nakngam
+Alisala Tunleng <-> Pisit Ngamlertpatanasiri
+Puwarit sooyoung Jeong ? Witchayagorn Nakngam
+Output :
+No mutual friend
+
+Input :
+Put Puttisan <-> Thanakrit Kittisurin
+Thanakrit Kittisurin <-> Kanasual Patsim
+Kanasual Patsim <-> Put Puttisan
+Chinnalerk Sothiwanwongse <-> Nontawich Tungkun
+Supakrit Srichoo <-> Chinnalerk Sothiwanwongse
+Thitipat Sonprasertkul <-> Supakorn Vachirapoosit
+Chinnalerk Sothiwanwongse <-> Supakorn Vachirapoosit
+Thanaphat Chiangsaen <-> Kornchanok Chaemsilp
+Natjanan Punkitiya <-> Thanakrit Kittisurin
+Supakrit Srichoo <-> Thitipat Sonprasertkul
+Chinnalerk Sothiwanwongse ? Thitipat Sonprasertkul
+Output :
+Supakorn Vachirapoosit
+Supakrit Srichoo
