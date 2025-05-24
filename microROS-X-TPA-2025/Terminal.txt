@@ -1,0 +1,31 @@
+Terminal
+sh ~/start_agent_computer.sh
+ros2 launch yahboomcar_bringup yahboomcar_bringup_launch.py
+ros2 launch yahboomcar_nav display_launch.py
+
+ros2 launch yahboomcar_nav navigation_dwb_launch.py
+
+
+
+python3 test_waypoint.py
+python3 test_cmd_vel.py
+
+
+mapping
+ros2 launch yahboomcar_nav map_gmapping_launch.py
+ros2 run yahboomcar_ctrl yahboom_keyboard
+ros2 launch yahboomcar_nav save_map_launch.py
+
+
+
+คุมมือ
+ros2 run yahboomcar_ctrl yahboom_keyboard
+
+
+set_microros_wifi_transports("RiceIPhone", "rice121230", "172.20.10.3", 8090);
+
+
+top
+ps -aux
+ps -aux | grep ros
+grep = search 'ros' (keyword)
