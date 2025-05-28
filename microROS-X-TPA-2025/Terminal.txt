@@ -1,31 +1,60 @@
-Terminal
 sh ~/start_agent_computer.sh
+เปิด bringup
 ros2 launch yahboomcar_bringup yahboomcar_bringup_launch.py
+
+เปิด rviz
 ros2 launch yahboomcar_nav display_launch.py
 
+โหลด map
 ros2 launch yahboomcar_nav navigation_dwb_launch.py
 
 
-
+ros2 topic echo /imu
+ros2 topic echo /battery
+python3 config_robot.py
 python3 test_waypoint.py
 python3 test_cmd_vel.py
-
+python3 rotate90degree.py
+python3 moving-2025-05-28.py
+python3 test_drop.py
+python3 go_home.py
 
 mapping
 ros2 launch yahboomcar_nav map_gmapping_launch.py
 ros2 run yahboomcar_ctrl yahboom_keyboard
 ros2 launch yahboomcar_nav save_map_launch.py
 
-
+camera
+ros2 launch yahboomcar_bringup yahboomcar_bringup_launch.py
+sh start_Camera_computer.sh
+ros2 run yahboom_esp32_mediapipe 02_PoseDetector
 
 คุมมือ
 ros2 run yahboomcar_ctrl yahboom_keyboard
 
 
-set_microros_wifi_transports("RiceIPhone", "rice121230", "172.20.10.3", 8090);
+set_microros_wifi_transports("RiceIPhone", "rice121230", "172.20.10.5", 8090);
 
 
 top
 ps -aux
 ps -aux | grep ros
 grep = search 'ros' (keyword)
++
+90L
+node.send_cmd_vel(0.0, 2.0)
+
+coord 
+Add -> TF 
+TF -> Frames -> base_footprint
+
+
+start X: -1.59232
+Y: -1.838
+Z: 0
+orientation: 1.0, 0.0
+
+X: -2.0425
+Y: -1.35
+Z: 0
+orientation: 0.725, 0.688
