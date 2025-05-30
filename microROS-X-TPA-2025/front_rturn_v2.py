@@ -1,4 +1,5 @@
 import math
+import time
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import LaserScan
@@ -64,8 +65,9 @@ class WalkAndTurnNode(Node):
                 self.cmd_pub.publish(twist)
 
                 twist = Twist()
-                twist.angular.z = 0.5  # หมุนขวา
+                twist.angular.z = -2.0  # หมุนขวา
                 self.cmd_pub.publish(twist)
+                
 
                 # เริ่มหมุนขวา
                 self.turning = True
@@ -75,7 +77,7 @@ class WalkAndTurnNode(Node):
             dist_95 = get_distance_at_angle(msg.ranges, math.radians(95), msg.angle_min, msg.angle_increment)
             self.get_logger().info(f"กำลังหมุน… 85°={dist_85:.2f} m | 95°={dist_95:.2f} m")
 
-            if abs(dist_85 - dist_95) < 0.05:
+            if abs(dist_85 - dist_95) < 0.01:
                 self.get_logger().info("✅ 85° ≈ 95° → หยุดหมุน/หยุด beep")
                 # หยุด beep
                 beep = UInt16(data=0)
