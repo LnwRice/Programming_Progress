@@ -26,7 +26,7 @@ class WalkAndTurnNode(Node):
 
         self.shoot_cube_step = 0
 
-        self.step = 500
+        self.step = 100
         self.next_step = None
 
         self.timer = self.create_timer(0.1, self.action)
@@ -40,7 +40,7 @@ class WalkAndTurnNode(Node):
 
     def poseDetector_callback(self, msg):
         """ ตรวจสอบมนุษย์ """
-        self.get_logger().info(f' การตรวจพบมนุษย์ = {self.human_warning} จำนวนจุด = {len(msg.points)}')
+        #self.get_logger().info(f' การตรวจพบมนุษย์ = {self.human_warning} จำนวนจุด = {len(msg.points)}')
         if len(msg.points) > 0 :
             self.human_warning += 1 # พบเพิ่มทีละ 1 
         else:
@@ -139,23 +139,23 @@ class WalkAndTurnNode(Node):
 
         
     def get_max_back_left_distance(self):
-        self.get_logger().info("get_max_back_distance")
+        self.get_logger().info("get_max_back_left_distance")
 
         return self.get_max_distance_at_angle(180 - 30 - self.config_distance_diff_degree, 180 - 30 + self.config_distance_diff_degree)
 
 
     def get_max_back_right_distance(self):
-        self.get_logger().info("get_max_back_distance")
+        self.get_logger().info("get_max_back_right_distance")
         
         return self.get_max_distance_at_angle(-180 + 30 - self.config_distance_diff_degree, -180 + 30 + self.config_distance_diff_degree)
        
     def get_max_front_left_distance(self):
-        self.get_logger().info("get_max_back_distance")
+        self.get_logger().info("get_max_front_left_distance")
 
         return self.get_max_distance_at_angle(0 + 30 - self.config_distance_diff_degree, 0 + 30 + self.config_distance_diff_degree)
 
     def get_max_front_right_distance(self):
-        self.get_logger().info("get_max_back_distance")
+        self.get_logger().info("get_max_front_right_distance")
         
         return self.get_max_distance_at_angle(0 - 30 - self.config_distance_diff_degree, 0 - 30 + self.config_distance_diff_degree)
 
@@ -378,8 +378,9 @@ class WalkAndTurnNode(Node):
 
     def turn_right_90_detect_back(self) :
         self.get_logger().info("turn_right_90_detect_back")
-        if self.get_max_back_left_distance() < 0.4:
-            if self.get_max_back_left_distance() - self.get_max_back_right_distance() < 0.03:
+        max_back_right_distance = self.get_max_back_right_distance()
+        if max_back_right_distance is not None and max_back_right_distance < 0.4:
+            if max_back_right_distance - self.get_max_back_left_distance() < 0.03:
                 self.get_logger().info("🚧 พบกำแพง! beep + หยุดเดิน")
 
                 # สั่ง beep
@@ -419,7 +420,7 @@ class WalkAndTurnNode(Node):
         if self.shoot_cube_step == 0:
             self.get_logger().info("shoot_cube start")
 
-            self.send_servo_signal(-50)
+            self.send_servo_signal(-90)
 
             self.shoot_cube_step += 1
             return
@@ -447,25 +448,33 @@ class WalkAndTurnNode(Node):
             return
 
         if self.step == 100:
-            self.next_step = 195
+            self.next_step = 200
             self.walk_near_left_wall_v2(2.0)
             return
 
-        if self.step == 195:
-            self.next_step = 200
-            self.shoot_cube()
-            return
-
         if self.step == 200:
-            self.next_step = 1000
-            self.turn_right_90()
-            return
-
-        if self.step == 500:
-            self.next_step = 1000
+            self.next_step = 250
             self.turn_right_90_detect_back()
             return
 
+        if self.step == 250:
+            self.next_step = 260
+            self.walk_near_left_wall_v2(0.4)
+            return
+
+        if self.step == 260:
+            self.next_step = 1000
+            if self.human_warning > 0 :
+                self.shoot_cube()
+            #else :
+                #self.step = self.next_step
+            return
+
+        if self.step == 999:
+            self.next_step = 300
+            self.turn_right_90()
+            return
+        
         if self.step == 1000:
             self.get_logger().info("🏁 เสร็จสิ้น! shutdown.")
             rclpy.shutdown()

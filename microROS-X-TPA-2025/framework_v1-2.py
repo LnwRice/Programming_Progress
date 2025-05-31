@@ -357,7 +357,7 @@ class WalkAndTurnNode(Node):
 
         if self.step == 100:
             self.next_step = 200
-            self.walk_near_left_wall_v2(1.0)
+            self.walk_near_left_wall_v2(2.0)
             return
         
         if self.step == 200:
