@@ -268,6 +268,14 @@ class WalkAndTurnNode(Node):
         twist.angular.z = 0.0
         self.cmd_pub.publish(twist)
 
+    def walk_back_straight(self):
+        self.get_logger().info("walk_back_straight")
+
+        twist = Twist()
+        twist.linear.x = -0.3
+        twist.angular.z = 0.0
+        self.cmd_pub.publish(twist)
+
     def walk_straight_slight_left(self):
         self.get_logger().info("walk_straight_slight_left")
 
@@ -357,6 +365,34 @@ class WalkAndTurnNode(Node):
 
         self.walk_straight()
 
+    def walk_back(self, target_dis = 0.6):
+        self.get_logger().info("walk_back")
+
+        if self.get_max_front_distance() > target_dis:
+            self.get_logger().info("เลยระยะ! beep + หยุดเดิน")
+
+            # สั่ง beep
+            self.start_beep()
+
+            # หยุดเดิน
+            twist = Twist()
+            self.cmd_pub.publish(twist)
+
+            self.step = self.next_step
+            return
+        
+        """
+        max_left_distance = self.get_max_left_distance()
+        if max_left_distance < 0.16:
+            self.walk_straight_slight_right()
+            return
+
+        if max_left_distance > 0.18:
+            self.walk_straight_slight_left()
+            return
+        """
+        self.walk_back_straight()
+
     def turn_right_90(self):
         self.get_logger().info("turn_right_90")
 
@@ -395,11 +431,11 @@ class WalkAndTurnNode(Node):
 
         self.turn_right()
 
-    def turn_left_90_detect_front(self) :
-        self.get_logger().info("turn_left_90_detect_front")
-        max_front_left_distance = self.get_max_front_left_distance()
-        if max_front_left_distance is not None and max_front_left_distance < 0.4:
-            if max_front_left_distance - self.get_max_front_right_distance() < 0.03:
+    def turn_left_90_detect_back(self) :
+        self.get_logger().info("turn_left_90_detect_back")
+        max_back_left_distance = self.get_max_back_left_distance()
+        if max_back_left_distance is not None and max_back_left_distance < 0.4:
+            if self.get_max_back_right_distance() - max_back_left_distance < 0.03:
                 self.get_logger().info("🚧 พบกำแพง! beep + หยุดเดิน")
 
                 # สั่ง beep
@@ -412,7 +448,7 @@ class WalkAndTurnNode(Node):
                 self.step = self.next_step
                 return
 
-        self.turn_right()
+        self.turn_left()
 
     def tmp(self):
         if self.lidar_msg is None or not self.check_front_wall():
@@ -482,6 +518,49 @@ class WalkAndTurnNode(Node):
             return
 
         if self.step == 260:
+            self.next_step = 270
+            if self.human_warning > 0 :
+                self.shoot_cube()
+            #else :
+                #self.step = self.next_step
+            return
+        
+        if self.step == 270:
+            self.next_step = 280
+            self.walk_back()
+            return
+
+        if self.step == 280:
+            self.next_step = 290
+            self.turn_left_90_detect_back()
+            return
+
+        if self.step == 290:
+            self.next_step = 300
+            self.walk_near_left_wall_v2()
+            return
+        
+        if self.step == 300:
+            self.next_step = 310
+            self.turn_right_90()
+            return
+
+        if self.step == 310:
+            self.next_step = 320
+            self.walk_near_left_wall_v2(1.0)
+            return
+
+        if self.step == 320:
+            self.next_step = 330
+            self.turn_right_90_detect_back()
+            return
+
+        if self.step == 330:
+            self.next_step = 340
+            self.walk_near_left_wall_v2(0.4)
+            return
+
+        if self.step == 340:
             self.next_step = 1000
             if self.human_warning > 0 :
                 self.shoot_cube()

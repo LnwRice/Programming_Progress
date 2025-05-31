@@ -29,7 +29,7 @@ class WalkAndTurnNode(Node):
         self.step = 100
         self.next_step = None
 
-        self.timer = self.create_timer(0.1, self.action)
+        self.timer = self.create_timer(0.1, self.action2)
         self.get_logger().info("__init__ end")
 
     def lidar_callback(self, msg):
@@ -300,36 +300,36 @@ class WalkAndTurnNode(Node):
         twist.angular.z = -0.5
         self.cmd_pub.publish(twist)
 
-    def walk_near_left_wall(self):
+    def walk_near_left_wall(self, target_dis = 0.3):
         self.get_logger().info("walk_near_left_wall")
 
-        front_distance = self.get_max_distance_at_angle(90 - 30, 90 - 15)
-        back_distance = self.get_max_distance_at_angle(90 + 15, 90 + 30)
+        front_distance = self.get_max_left_front_distance()
+        back_distance = self.get_max_left_back_distance()
         self.get_logger().info(str(front_distance) + " - " + str(back_distance))
-        if abs(front_distance - back_distance) > 0.02:
+        if front_distance is not None and back_distance is not None and abs(front_distance - back_distance) > 0.04:
             if front_distance > back_distance:
                 self.turn_left()
                 return
             self.turn_right()
             return
 
-        if self.check_front_wall():
+        max_front_distance = self.get_max_front_distance()
+        if max_front_distance is not None and max_front_distance < target_dis:
             self.get_logger().info("🚧 พบกำแพง! beep + หยุดเดิน")
 
             # สั่ง beep
-            #self.start_beep()
+            self.start_beep()
 
             # หยุดเดิน
             twist = Twist()
             self.cmd_pub.publish(twist)
 
-            self.get_logger().info("🏁 เสร็จสิ้น! shutdown.")
-            rclpy.shutdown()
+            self.step = self.next_step
             return
 
         self.walk_straight()
 
-    def walk_near_left_wall_v2(self, target_dis = 0.2):
+    def walk_near_left_wall_v2(self, target_dis = 0.4):
         self.get_logger().info("walk_near_left_wall_v2")
 
         if self.get_max_front_distance() < target_dis:
@@ -492,17 +492,17 @@ class WalkAndTurnNode(Node):
 
         if self.step == 100:
             self.next_step = 110
-            self.walk_near_left_wall_v2()
+            self.walk_near_left_wall()
             return
 
         if self.step == 110:
             self.next_step = 120
-            self.turn_right_90()
+            self.turn_right_90_detect_back()
             return
 
         if self.step == 120:
             self.next_step = 200
-            self.walk_near_left_wall_v2(1.0)
+            self.walk_near_left_wall(1.0)
             return
 
         if self.step == 200:
@@ -540,7 +540,7 @@ class WalkAndTurnNode(Node):
 
         if self.step == 100:
             self.next_step = 110
-            self.walk_near_left_wall_v2()
+            self.walk_near_left_wall()
             return
 
         if self.step == 110:
@@ -550,7 +550,7 @@ class WalkAndTurnNode(Node):
 
         if self.step == 120:
             self.next_step = 200
-            self.walk_near_left_wall_v2(0.6)
+            self.walk_near_left_wall(0.6)
             return
 
         if self.step == 200:
@@ -588,7 +588,7 @@ class WalkAndTurnNode(Node):
 
         if self.step == 100:
             self.next_step = 110
-            self.walk_near_left_wall_v2()
+            self.walk_near_left_wall()
             return
 
         if self.step == 110:
@@ -598,7 +598,7 @@ class WalkAndTurnNode(Node):
 
         if self.step == 120:
             self.next_step = 130
-            self.walk_near_left_wall_v2()
+            self.walk_near_left_wall()
             return
         
         if self.step == 130:
@@ -646,7 +646,7 @@ class WalkAndTurnNode(Node):
 
         if self.step == 100:
             self.next_step = 110
-            self.walk_near_left_wall_v2()
+            self.walk_near_left_wall()
             return
 
         if self.step == 110:
@@ -656,7 +656,7 @@ class WalkAndTurnNode(Node):
 
         if self.step == 120:
             self.next_step = 130
-            self.walk_near_left_wall_v2()
+            self.walk_near_left_wall()
             return
         
         if self.step == 130:
