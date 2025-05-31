@@ -340,7 +340,9 @@ class WalkAndTurnNode(Node):
     def walk_near_left_wall_v2(self, target_dis = 0.2):
         self.get_logger().info("walk_near_left_wall_v2")
 
-        if self.get_max_front_distance() < target_dis:
+        max_front_distance = self.get_max_front_distance()
+
+        if max_front_distance is not None and max_front_distance < target_dis:
             self.get_logger().info("🚧 พบกำแพง! beep + หยุดเดิน")
 
             # สั่ง beep
@@ -396,7 +398,9 @@ class WalkAndTurnNode(Node):
     def turn_right_90(self):
         self.get_logger().info("turn_right_90")
 
-        if self.get_max_front_distance() > 0.5:
+        max_front_distance = self.get_max_front_distance()
+
+        if max_front_distance is not None and max_front_distance > 0.5:
             if self.get_max_left_back_distance() - self.get_max_left_front_distance() < 0.03:
                 self.get_logger().info("🚧 พบกำแพง! beep + หยุดเดิน")
 

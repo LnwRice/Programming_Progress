@@ -18,6 +18,10 @@ python3 rotate90degree.py
 python3 moving-2025-05-28.py
 python3 test_drop.py
 python3 go_home.py
+ros2 run rqt_reconfigure rqt_reconfigure
+
+
+
 
 mapping
 ros2 launch yahboomcar_nav map_gmapping_launch.py
