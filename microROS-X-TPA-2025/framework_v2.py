@@ -1,12 +1,14 @@
 import math
 import time
 import subprocess
+import threading
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import LaserScan
 from geometry_msgs.msg import Twist
 from std_msgs.msg import UInt16
 from std_msgs.msg import Int32
+from yahboomcar_msgs.msg import PointArray
 
 class WalkAndTurnNode(Node):
     def __init__(self):
@@ -15,9 +17,14 @@ class WalkAndTurnNode(Node):
         self.beep_pub = self.create_publisher(UInt16, '/beep', 10)
         self.lidar_sub = self.create_subscription(LaserScan, '/scan', self.lidar_callback, 10)
         self.lidar_msg = None
+        self.pose_sub = self.create_subscription(PointArray,"/mediapipe/points",self.poseDetector_callback,3)
         self.servo_pub = self.create_publisher(Int32, "/servo_s1", 10)
 
         self.config_distance_diff_degree = 4
+
+        self.human_warning = 0 # ตรวจสอบการตรวจพบมนุษย์
+
+        self.shoot_cube_step = 0
 
         self.step = 100
         self.next_step = None
@@ -30,6 +37,16 @@ class WalkAndTurnNode(Node):
 
         self.lidar_msg = msg
         self.display_lidar()
+
+    def poseDetector_callback(self, msg):
+        """ ตรวจสอบมนุษย์ """
+        self.get_logger().info(f' การตรวจพบมนุษย์ = {self.human_warning} จำนวนจุด = {len(msg.points)}')
+        if len(msg.points) > 0 :
+            self.human_warning += 1 # พบเพิ่มทีละ 1 
+        else:
+            self.human_warning -= 2 # เมื่อไม่พบลบครั้งละ 2
+        if self.human_warning < 0 : # ป้องกันให้ไม่ต่ำไปกว่า 0
+            self.human_warning = 0 
 
     def display_lidar(self):
         ranges = self.lidar_msg.ranges
@@ -116,8 +133,29 @@ class WalkAndTurnNode(Node):
 
     def get_max_back_distance(self):
         self.get_logger().info("get_max_back_distance")
-
+        
         return max(self.get_max_distance_at_angle(-180, -180 + self.config_distance_diff_degree), self.get_max_distance_at_angle(180 - self.config_distance_diff_degree, 179))
+
+        
+    def get_max_back_left_distance(self):
+        self.get_logger().info("get_max_back_distance")
+
+        return self.get_max_distance_at_angle(150 + self.config_distance_diff_degree, 150)
+
+    def get_max_back_right_distance(self):
+        self.get_logger().info("get_max_back_distance")
+        
+        return self.get_max_distance_at_angle(-150, -150 - self.config_distance_diff_degree)
+       
+    def get_max_front_left_distance(self):
+        self.get_logger().info("get_max_back_distance")
+
+        return self.get_max_distance_at_angle(30 + self.config_distance_diff_degree, 30)
+
+    def get_max_front_right_distance(self):
+        self.get_logger().info("get_max_back_distance")
+        
+        return self.get_max_distance_at_angle(-30, -30 - self.config_distance_diff_degree)
 
     def get_min_left_distance(self):
         self.get_logger().info("get_min_left_distance")
@@ -204,9 +242,11 @@ class WalkAndTurnNode(Node):
         beep = UInt16(data=1)
         self.beep_pub.publish(beep)
 
-        self.create_timer(time, self.stop_beep)
+        self.beep_timer = self.create_timer(time, self.stop_beep)
 
     def stop_beep(self):
+        self.beep_timer.cancel()
+
         beep = UInt16(data=0)
         self.beep_pub.publish(beep)
 
@@ -350,19 +390,40 @@ class WalkAndTurnNode(Node):
             self.get_logger().info("🏁 เสร็จสิ้น! shutdown.")
             rclpy.shutdown()
 
+    def send_servo_signal(self, value) :
+        msg = Int32()
+        msg.data = value
+        self.servo_pub.publish(msg)
+
     def shoot_cube(self) :
-        self.get_logger().info("shoot_cube start")
-        self.send_servo_signal(-50)
+        if self.shoot_cube_step == 0:
+            self.get_logger().info("shoot_cube start")
 
-        self.create_timer(2.0, self.stop_shoot_cube)
+            self.send_servo_signal(-50)
 
-    def stop_shoot_cube(self) :
-        self.send_servo_signal(0)
-        self.get_logger().info("shoot_cube end")
+            self.shoot_cube_step += 1
+            return
+
+        if self.shoot_cube_step >= 20:
+            self.get_logger().info("shoot_cube end")
+
+            self.send_servo_signal(0)
+
+            self.step = self.next_step
+
+            self.shoot_cube_step = 0
+            return
+
+        self.shoot_cube_step += 1
 
     def action(self):
         if self.lidar_msg is None:
             self.init_walk()
+            return
+
+        if self.step == -100:
+            self.next_step = self.sleep_next_step
+            self.sleep()
             return
 
         if self.step == 100:
@@ -394,3 +455,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

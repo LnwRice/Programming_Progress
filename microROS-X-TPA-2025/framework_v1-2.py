@@ -353,6 +353,8 @@ class WalkAndTurnNode(Node):
             self.init_walk()
             return
 
+        count = 0
+
         if self.step == 100:
             self.next_step = 200
             self.walk_near_left_wall_v2(1.0)
@@ -364,8 +366,11 @@ class WalkAndTurnNode(Node):
             return
 
         if self.step == 1000:
-            self.get_logger().info("🏁 เสร็จสิ้น! shutdown.")
-            rclpy.shutdown()
+            self.next_step = 100
+            count += 1
+            if count >= 4 :
+                self.get_logger().info("🏁 เสร็จสิ้น! shutdown.")
+                rclpy.shutdown()
             return
 
 def main():
