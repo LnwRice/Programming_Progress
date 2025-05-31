@@ -26,7 +26,7 @@ class WalkAndTurnNode(Node):
 
         self.shoot_cube_step = 0
 
-        self.step = 100
+        self.step = 500
         self.next_step = None
 
         self.timer = self.create_timer(0.1, self.action)
@@ -107,6 +107,7 @@ class WalkAndTurnNode(Node):
         end_idx = min(len(ranges)-1, end_idx)
 
         target_ranges = ranges[start_idx:end_idx+1]
+        self.get_logger().info(str(start_idx) + " " + str(end_idx))
 
         self.get_logger().info(" ".join(f"{d:.4f}" for d in target_ranges))
 
@@ -140,22 +141,23 @@ class WalkAndTurnNode(Node):
     def get_max_back_left_distance(self):
         self.get_logger().info("get_max_back_distance")
 
-        return self.get_max_distance_at_angle(150 + self.config_distance_diff_degree, 150)
+        return self.get_max_distance_at_angle(180 - 30 - self.config_distance_diff_degree, 180 - 30 + self.config_distance_diff_degree)
+
 
     def get_max_back_right_distance(self):
         self.get_logger().info("get_max_back_distance")
         
-        return self.get_max_distance_at_angle(-150, -150 - self.config_distance_diff_degree)
+        return self.get_max_distance_at_angle(-180 + 30 - self.config_distance_diff_degree, -180 + 30 + self.config_distance_diff_degree)
        
     def get_max_front_left_distance(self):
         self.get_logger().info("get_max_back_distance")
 
-        return self.get_max_distance_at_angle(30 + self.config_distance_diff_degree, 30)
+        return self.get_max_distance_at_angle(0 + 30 - self.config_distance_diff_degree, 0 + 30 + self.config_distance_diff_degree)
 
     def get_max_front_right_distance(self):
         self.get_logger().info("get_max_back_distance")
         
-        return self.get_max_distance_at_angle(-30, -30 - self.config_distance_diff_degree)
+        return self.get_max_distance_at_angle(0 - 30 - self.config_distance_diff_degree, 0 - 30 + self.config_distance_diff_degree)
 
     def get_min_left_distance(self):
         self.get_logger().info("get_min_left_distance")
@@ -374,6 +376,24 @@ class WalkAndTurnNode(Node):
 
         self.turn_right()
 
+    def turn_right_90_detect_back(self) :
+        self.get_logger().info("turn_right_90_detect_back")
+        if self.get_max_back_left_distance() < 0.4:
+            if self.get_max_back_left_distance() - self.get_max_back_right_distance() < 0.03:
+                self.get_logger().info("🚧 พบกำแพง! beep + หยุดเดิน")
+
+                # สั่ง beep
+                self.start_beep()
+
+                # หยุดเดิน
+                twist = Twist()
+                self.cmd_pub.publish(twist)
+
+                self.step = self.next_step
+                return
+
+        self.turn_right()
+
     def tmp(self):
         if self.lidar_msg is None or not self.check_front_wall():
             self.walk_straight()
@@ -428,17 +448,22 @@ class WalkAndTurnNode(Node):
 
         if self.step == 100:
             self.next_step = 195
-            self.walk_near_left_wall_v2(1.0)
+            self.walk_near_left_wall_v2(2.0)
             return
 
         if self.step == 195:
             self.next_step = 200
             self.shoot_cube()
             return
-        
+
         if self.step == 200:
             self.next_step = 1000
             self.turn_right_90()
+            return
+
+        if self.step == 500:
+            self.next_step = 1000
+            self.turn_right_90_detect_back()
             return
 
         if self.step == 1000:
