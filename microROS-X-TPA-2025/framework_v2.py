@@ -1,0 +1,395 @@
+import math
+import time
+import subprocess
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import LaserScan
+from geometry_msgs.msg import Twist
+from std_msgs.msg import UInt16
+
+class WalkAndTurnNode(Node):
+    def __init__(self):
+        super().__init__('walk_and_beep_turn')
+        self.cmd_pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.beep_pub = self.create_publisher(UInt16, '/beep', 10)
+        self.lidar_sub = self.create_subscription(LaserScan, '/scan', self.lidar_callback, 10)
+        self.lidar_msg = None
+        self.servo_pub = self.create_publisher(Int32, "/servo_s1", 10)
+
+        self.config_distance_diff_degree = 4
+
+        self.step = 100
+        self.next_step = None
+
+        self.timer = self.create_timer(0.1, self.action)
+        self.get_logger().info("__init__ end")
+
+    def lidar_callback(self, msg):
+        self.get_logger().info("lidar_callback")
+
+        self.lidar_msg = msg
+        self.display_lidar()
+
+    def display_lidar(self):
+        ranges = self.lidar_msg.ranges
+        angle_min = self.lidar_msg.angle_min
+        angle_increment = self.lidar_msg.angle_increment
+
+        #self.get_logger().info(" ".join(f"{d:.4f}" for d in ranges))
+        #self.get_logger().info("angle_min: " + str(angle_min))
+        #self.get_logger().info("angle_increment: " + str(angle_increment))
+
+    def get_distance_at_degree(self, target_degree):
+        ranges = self.lidar_msg.ranges
+        angle_min = self.lidar_msg.angle_min
+        angle_increment = self.lidar_msg.angle_increment
+
+        target_angle = math.radians(target_degree)
+
+        idx = int((target_angle - angle_min) / angle_increment)
+        idx = max(0, min(len(ranges)-1, idx))
+        return ranges[idx]
+
+    def get_min_distance_at_angle(self, start_degree, end_degree):
+        ranges = self.lidar_msg.ranges
+        angle_min = self.lidar_msg.angle_min
+        angle_increment = self.lidar_msg.angle_increment
+
+        start_angle = math.radians(start_degree)
+        end_angle = math.radians(end_degree)
+
+        start_idx = int((start_angle - angle_min) / angle_increment)
+        end_idx = int((end_angle - angle_min) / angle_increment)
+
+        start_idx = max(0, start_idx)
+        end_idx = min(len(ranges)-1, end_idx)
+
+        target_ranges = ranges[start_idx:end_idx+1]
+
+        self.get_logger().info(" ".join(f"{d:.4f}" for d in target_ranges))
+
+        min_distance = None
+        for d in target_ranges:
+            if 0.01 < d and (min_distance is None or min_distance > d):
+                min_distance = d
+        return min_distance
+
+    def get_max_distance_at_angle(self, start_degree, end_degree):
+        ranges = self.lidar_msg.ranges
+        angle_min = self.lidar_msg.angle_min
+        angle_increment = self.lidar_msg.angle_increment
+
+        start_angle = math.radians(start_degree)
+        end_angle = math.radians(end_degree)
+
+        start_idx = int((start_angle - angle_min) / angle_increment)
+        end_idx = int((end_angle - angle_min) / angle_increment)
+
+        start_idx = max(0, start_idx)
+        end_idx = min(len(ranges)-1, end_idx)
+
+        target_ranges = ranges[start_idx:end_idx+1]
+
+        self.get_logger().info(" ".join(f"{d:.4f}" for d in target_ranges))
+
+        max_distance = None
+        for d in target_ranges:
+            if 0.01 < d and (max_distance is None or max_distance < d):
+                max_distance = d
+        return max_distance
+
+    def get_min_front_distance(self):
+        self.get_logger().info("get_min_front_distance")
+
+        return self.get_min_distance_at_angle(0 - self.config_distance_diff_degree, 0 + self.config_distance_diff_degree)
+
+    def get_max_front_distance(self):
+        self.get_logger().info("get_max_front_distance")
+
+        return self.get_max_distance_at_angle(0 - self.config_distance_diff_degree, 0 + self.config_distance_diff_degree)
+
+    def get_min_back_distance(self):
+        self.get_logger().info("get_min_back_distance")
+
+        return min(self.get_min_distance_at_angle(-180, -180 + self.config_distance_diff_degree), self.get_min_distance_at_angle(180 - self.config_distance_diff_degree, 179))
+
+    def get_max_back_distance(self):
+        self.get_logger().info("get_max_back_distance")
+
+        return max(self.get_max_distance_at_angle(-180, -180 + self.config_distance_diff_degree), self.get_max_distance_at_angle(180 - self.config_distance_diff_degree, 179))
+
+    def get_min_left_distance(self):
+        self.get_logger().info("get_min_left_distance")
+
+        return self.get_min_distance_at_angle(90 - self.config_distance_diff_degree, 90 + self.config_distance_diff_degree)
+
+    def get_max_left_distance(self):
+        self.get_logger().info("get_max_left_distance")
+
+        return self.get_max_distance_at_angle(90 - self.config_distance_diff_degree, 90 + self.config_distance_diff_degree)
+
+    def get_min_left_front_distance(self):
+        self.get_logger().info("get_min_left_front_distance")
+
+        return self.get_min_distance_at_angle(90 - 30 - self.config_distance_diff_degree, 90 - 30 + self.config_distance_diff_degree)
+
+    def get_max_left_front_distance(self):
+        self.get_logger().info("get_max_left_front_distance")
+
+        return self.get_max_distance_at_angle(90 - 30 - self.config_distance_diff_degree, 90 - 30 + self.config_distance_diff_degree)
+
+    def get_min_left_back_distance(self):
+        self.get_logger().info("get_min_left_back_distance")
+
+        return self.get_min_distance_at_angle(90 + 30 - self.config_distance_diff_degree, 90 + 30 + self.config_distance_diff_degree)
+
+    def get_max_left_back_distance(self):
+        self.get_logger().info("get_max_left_back_distance")
+
+        return self.get_max_distance_at_angle(90 + 30 - self.config_distance_diff_degree, 90 + 30 + self.config_distance_diff_degree)
+
+    def get_min_right_distance(self):
+        self.get_logger().info("get_min_right_distance")
+
+        return self.get_min_distance_at_angle(-90 - self.config_distance_diff_degree, -90 + self.config_distance_diff_degree)
+
+    def get_max_right_distance(self):
+        self.get_logger().info("get_max_right_distance")
+
+        return self.get_max_distance_at_angle(-90 - self.config_distance_diff_degree, -90 + self.config_distance_diff_degree)
+
+    def display_all_min_distance(self):
+        self.get_logger().info("display_all_min_distance")
+
+        self.get_min_front_distance()
+        self.get_min_back_distance()
+        self.get_min_left_distance()
+        self.get_min_right_distance()
+
+    def display_all_max_distance(self):
+        self.get_logger().info("display_all_max_distance")
+
+        self.get_max_front_distance()
+        self.get_max_back_distance()
+        self.get_max_left_distance()
+        self.get_max_right_distance()
+
+    def check_front_wall(self, distance_threshold = 0.3):
+        ranges = self.lidar_msg.ranges
+        angle_min = self.lidar_msg.angle_min
+        angle_increment = self.lidar_msg.angle_increment
+
+        # เช็กว่าข้างหน้ามีกำแพงใกล้เกิน threshold (m.) ไหม
+        front_angle = math.radians(self.config_distance_diff_degree)
+        start_angle = -front_angle
+        end_angle = front_angle
+
+        start_idx = int((start_angle - angle_min) / angle_increment)
+        end_idx = int((end_angle - angle_min) / angle_increment)
+
+        start_idx = max(0, start_idx)
+        end_idx = min(len(ranges)-1, end_idx)
+
+        front_ranges = ranges[start_idx:end_idx+1]
+
+        self.get_logger().info(" ".join(f"{d:.4f}" for d in front_ranges))
+
+        for d in front_ranges:
+            if 0.01 < d < distance_threshold:
+                return 1
+        return 0
+
+    def start_beep(self, time = 0.1):
+        beep = UInt16(data=1)
+        self.beep_pub.publish(beep)
+
+        self.create_timer(time, self.stop_beep)
+
+    def stop_beep(self):
+        beep = UInt16(data=0)
+        self.beep_pub.publish(beep)
+
+    def init_walk(self):
+        self.get_logger().info("init_walk")
+
+        twist = Twist()
+        twist.linear.x = 1.0
+        twist.angular.z = 0.0
+        self.cmd_pub.publish(twist)
+
+    def walk_straight(self):
+        self.get_logger().info("walk_straight")
+
+        twist = Twist()
+        twist.linear.x = 0.3
+        twist.angular.z = 0.0
+        self.cmd_pub.publish(twist)
+
+    def walk_straight_slight_left(self):
+        self.get_logger().info("walk_straight_slight_left")
+
+        twist = Twist()
+        twist.linear.x = 0.3
+        twist.angular.z = 0.1
+        self.cmd_pub.publish(twist)
+
+    def walk_straight_slight_right(self):
+        self.get_logger().info("walk_straight_slight_right")
+
+        twist = Twist()
+        twist.linear.x = 0.3
+        twist.angular.z = -0.1
+        self.cmd_pub.publish(twist)
+
+    def turn_left(self):
+        self.get_logger().info("turn_left")
+
+        twist = Twist()
+        twist.linear.x = 0.0
+        twist.angular.z = 0.5
+        self.cmd_pub.publish(twist)
+
+    def turn_right(self):
+        self.get_logger().info("turn_right")
+
+        twist = Twist()
+        twist.linear.x = 0.0
+        twist.angular.z = -0.5
+        self.cmd_pub.publish(twist)
+
+    def walk_near_left_wall(self):
+        self.get_logger().info("walk_near_left_wall")
+
+        front_distance = self.get_max_distance_at_angle(90 - 30, 90 - 15)
+        back_distance = self.get_max_distance_at_angle(90 + 15, 90 + 30)
+        self.get_logger().info(str(front_distance) + " - " + str(back_distance))
+        if abs(front_distance - back_distance) > 0.02:
+            if front_distance > back_distance:
+                self.turn_left()
+                return
+            self.turn_right()
+            return
+
+        if self.check_front_wall():
+            self.get_logger().info("🚧 พบกำแพง! beep + หยุดเดิน")
+
+            # สั่ง beep
+            #self.start_beep()
+
+            # หยุดเดิน
+            twist = Twist()
+            self.cmd_pub.publish(twist)
+
+            self.get_logger().info("🏁 เสร็จสิ้น! shutdown.")
+            rclpy.shutdown()
+            return
+
+        self.walk_straight()
+
+    def walk_near_left_wall_v2(self, target_dis = 0.2):
+        self.get_logger().info("walk_near_left_wall_v2")
+
+        if self.get_max_front_distance() < target_dis:
+            self.get_logger().info("🚧 พบกำแพง! beep + หยุดเดิน")
+
+            # สั่ง beep
+            self.start_beep()
+
+            # หยุดเดิน
+            twist = Twist()
+            self.cmd_pub.publish(twist)
+
+            self.step = self.next_step
+            return
+
+        max_left_distance = self.get_max_left_distance()
+
+        if max_left_distance < 0.16:
+            self.walk_straight_slight_right()
+            return
+
+        if max_left_distance > 0.18:
+            self.walk_straight_slight_left()
+            return
+
+        self.walk_straight()
+
+    def turn_right_90(self):
+        self.get_logger().info("turn_right_90")
+
+        if self.get_max_front_distance() > 0.5:
+            if self.get_max_left_back_distance() - self.get_max_left_front_distance() < 0.03:
+                self.get_logger().info("🚧 พบกำแพง! beep + หยุดเดิน")
+
+                # สั่ง beep
+                self.start_beep()
+
+                # หยุดเดิน
+                twist = Twist()
+                self.cmd_pub.publish(twist)
+
+                self.step = self.next_step
+                return
+
+        self.turn_right()
+
+    def tmp(self):
+        if self.lidar_msg is None or not self.check_front_wall():
+            self.walk_straight()
+        else:
+            self.get_logger().info("🚧 พบกำแพง! beep + หยุดเดิน → เริ่มหมุนขวา")
+
+            # สั่ง beep
+            #self.start_beep()
+
+            # หยุดเดิน
+            twist = Twist()
+            self.cmd_pub.publish(twist)
+
+            self.get_logger().info("🏁 เสร็จสิ้น! shutdown.")
+            rclpy.shutdown()
+
+    def shoot_cube(self) :
+        self.get_logger().info("shoot_cube start")
+        self.send_servo_signal(-50)
+
+        self.create_timer(2.0, self.stop_shoot_cube)
+
+    def stop_shoot_cube(self) :
+        self.send_servo_signal(0)
+        self.get_logger().info("shoot_cube end")
+
+    def action(self):
+        if self.lidar_msg is None:
+            self.init_walk()
+            return
+
+        if self.step == 100:
+            self.next_step = 195
+            self.walk_near_left_wall_v2(1.0)
+            return
+
+        if self.step == 195:
+            self.next_step = 200
+            self.shoot_cube()
+            return
+        
+        if self.step == 200:
+            self.next_step = 1000
+            self.turn_right_90()
+            return
+
+        if self.step == 1000:
+            self.get_logger().info("🏁 เสร็จสิ้น! shutdown.")
+            rclpy.shutdown()
+            return
+
+def main():
+    rclpy.init()
+    node = WalkAndTurnNode()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
