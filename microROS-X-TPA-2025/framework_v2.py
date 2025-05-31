@@ -6,6 +6,7 @@ from rclpy.node import Node
 from sensor_msgs.msg import LaserScan
 from geometry_msgs.msg import Twist
 from std_msgs.msg import UInt16
+from std_msgs.msg import Int32
 
 class WalkAndTurnNode(Node):
     def __init__(self):
