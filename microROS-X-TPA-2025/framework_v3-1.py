@@ -272,7 +272,7 @@ class WalkAndTurnNode(Node):
         self.get_logger().info("walk_back_straight")
 
         twist = Twist()
-        twist.linear.x = -0.3
+        twist.linear.x = -0.2
         twist.angular.z = 0.0
         self.cmd_pub.publish(twist)
 
@@ -280,7 +280,7 @@ class WalkAndTurnNode(Node):
         self.get_logger().info("walk_straight_slight_left")
 
         twist = Twist()
-        twist.linear.x = 0.3
+        twist.linear.x = 0.2
         twist.angular.z = 0.1
         self.cmd_pub.publish(twist)
 
@@ -508,7 +508,7 @@ class WalkAndTurnNode(Node):
 
         if self.step == 100:
             self.next_step = 200
-            self.walk_near_left_wall_v2(2.0)
+            self.walk_near_left_wall_v2(2.2)
             return
 
         if self.step == 200:
