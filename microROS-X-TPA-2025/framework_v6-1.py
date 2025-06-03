@@ -326,7 +326,7 @@ class WalkAndTurnNode(Node):
 
         self.walk_straight()
 
-    def walk_detect_back(self, target_dis = 0.4):
+    def walk_detect_back(self, target_dis = 0.5):
         self.get_logger().info("walk_detect_back")
 
         front_distance = self.get_max_front_distance()
@@ -640,7 +640,7 @@ class WalkAndTurnNode(Node):
 
         if self.step == 100:
             self.next_step = 200
-            self.walk_near_left_wall(2.1)
+            self.walk_near_left_wall(2.2)
             return
 
         if self.step == 200:
