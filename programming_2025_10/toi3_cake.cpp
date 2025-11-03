@@ -1,0 +1,27 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+double cake[5] = {1, 0.75, 0.5, 0.25, 0.125};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    cout.tie(0);
+
+    int i, j, k, n, c;
+    double ans = 0;
+
+    cin >> n;
+
+    for(i = 0; i < n; i++) {
+        for(j = 0; j < 5; j++) {
+            cin >> c;
+            ans += c * cake[j];
+        }
+    }
+
+    cout << ceil(ans);
+
+    return 0;
+}
