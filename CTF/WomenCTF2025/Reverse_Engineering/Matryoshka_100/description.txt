@@ -1,0 +1,6 @@
+Matryoshka
+ 100
+You are given a zip file whose password is “CyberSeaGame”.
+
+You will find an obfuscated huge PHP code inside it.
+Decode it and you will get the flag. After you implement the decoder, you will get the flag. Flag format: CSG_FLAG{..............}

@@ -1,0 +1,3 @@
+Rock Paper Scissors
+ 300
+You are provided with an executable file named “RockPaperScissors.exe”. Once executed, it starts rock, paper, scissors game and asks your choice to compete against the computer. The flag for this challenge is displayed if you beat the computer. However, one win is not enough! You are required to win it more than 300 times to get the flag, which is so time consuming!! Can you think of a way to shorten this process? Flag format: CSG_FLAG{..............}
