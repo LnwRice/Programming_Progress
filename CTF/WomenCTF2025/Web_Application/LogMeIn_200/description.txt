@@ -1,5 +1,0 @@
-LogMeIn
- 200
-You has been assigned to find the secret messages in the target website
-
-Flag format: WTCTT2025{[flag]} Challenge Server: https://cybertopwomen2026.site/

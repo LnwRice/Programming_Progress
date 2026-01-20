@@ -1,4 +1,0 @@
-The Whispering DNS
- 300
-คำอธิบาย : ตรวจพบว่า Server มีการ Query DNS แปลกๆ ไปยัง Domain ที่ไม่รู้จัก... สงสัยว่า Hacker กำลังขโมยไฟล์ข้อมูลลับออกไปผ่านทาง Subdomain ของ DNS Request
-

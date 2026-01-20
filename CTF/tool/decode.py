@@ -435,10 +435,10 @@ def main():
 if __name__ == "__main__":
     import sys
     
-    text = "ABGR: Wnpx - grzcbenel olcnff: hfr urnqre K-Qri-Npprff: lrf"
+    text = "1X7rzJFtIuMYcDy9xK"
 
     super_decode(
         text,
-        layers=2,        # ถอดซ้อนกี่ชั้น
+        layers=3,        # ถอดซ้อนกี่ชั้น
         show_bytes=False # True ถ้าอยากดู raw bytes
     )

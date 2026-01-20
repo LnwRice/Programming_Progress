@@ -1,5 +1,0 @@
-Web_Baby1
- 100
-You has been assigned to find something behind the unfinished website
-
-Flag format: WTCTT2025{[flag]} Challenge Server: https://test-yhrtia2fd6qod2n6.builder-preview.com/

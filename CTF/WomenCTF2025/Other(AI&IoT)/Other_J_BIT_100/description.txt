@@ -1,3 +1,0 @@
-Other_J_BIT
- 100
-คำอธิบายโจทย์ : เรากู้คืนสมองของหุ่นยนต์ตัวนี้มาได้ในสภาพที่เป็นไฟล์ Hexadecimal File “bit-WTCTT2025-WJunior-01.hex” Format Flag WTCTT2025{blynk _token}

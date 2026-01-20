@@ -27,4 +27,4 @@ def simple_jpg_forensic(filepath):
                 print(f"[FOUND] {s_decoded}")
 
 # วิธีใช้: simple_jpg_forensic('img.jpg')
-simple_jpg_forensic(r'C:\Users\iamto\Desktop\img.jpg')
+simple_jpg_forensic(r'C:\Users\iamto\Desktop\xssman.md.jpg')
