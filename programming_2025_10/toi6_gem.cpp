@@ -1,9 +1,11 @@
 #include <iostream>
+#include <algorithm>
+#include <vector>
 using namespace std;
 
 int n, m, tmp[100124], cant_use[200248], x[200248], done;
 
-int gem[2][100124];
+vector<vector<int>> gem;
 
 void reset() {
     int i, j;
@@ -12,61 +14,65 @@ void reset() {
         x[i] = 0;
         cant_use[i] = 0;
         if(i <= 100000) {
-            gem[0][i] = 0;
-            gem[1][i] = 0;
             tmp[i] = 0;
         }
     }
 }
 
+void show_tmp() {
+    cout << " ";
+    for(int i = 0; i < n; i++) {
+        cout << tmp[i] << " ";
+    }
+    cout << "\n";
+}
+void show_use() {
+    for(int i = 1; i <= m; i++) {
+        cout << cant_use[i] << " ";
+    }
+    cout << "\n";
+}
+
 void run(int index) {
-    if(done) return;
+    if(done == 1 || done == -1) return;
     if(index == n) {
         done = 1;
         cout << "Y";
-
-        /*/*
-        for(int i = 0; i < n; i++) {
-            cout << tmp[i] << " ";
-        }
-        cout << "\n";
-        for(int i = 1; i <= m; i++) {
-            cout << cant_use[i] << " ";
-        }
-        cout << "\n";
-        /**/
         return;
     }
 
+    int count = 0;
     for(int i = 0; i <= 1; i++) {
         int curgem = gem[i][index];
 
-        /*/*
-        if(index == n - 1) {
-            cout << curgem << cant_use[curgem] << "\n";
-        }
-        /**/
-
         if(cant_use[curgem] > 0) {
+            count++;
             continue;
         }
         tmp[index] = curgem;
         cant_use[x[curgem]]++;
-
-        /*/*
-        if(index == 0) {
-            cout << curgem << " " << x[curgem] << " " << cant_use[x[curgem]] << "\n";
-        }
-        /**/
-
         run(index + 1);
         tmp[index] = 0;
         cant_use[x[curgem]]--;
     }
+
+    cout << count << "\n";
+    show_tmp();
+    if(done == 0 && count == 2) {
+        done = -1;
+    }
+}
+
+void show_gem() {
+    int i, j;
+    for(j = 0; j < n; j++) {
+        printf("(%d, %d), ", gem[0][j], gem[1][j]);
+    }
+    cout << "\n";
 }
 
 int main() {
-    ios::sync_with_stdio(false);
+    //ios::sync_with_stdio(false);
     cin.tie(0);
     cout.tie(0);
 
@@ -77,6 +83,8 @@ int main() {
 
         cin >> n >> m;
 
+        gem.assign(2, vector<int> (n, 0));
+
         for(i = 0; i < n; i++) {
             cin >> gem[0][i] >> gem[1][i];
         }
@@ -86,9 +94,12 @@ int main() {
             x[b] = a;
         }
 
+        sort(gem.begin(), gem.end());
+        //show_gem();
+
         run(0);
 
-        if(!done) cout << "N";
+        if(done == 0 || done == -1) cout << "N";
     }
 
     return 0;

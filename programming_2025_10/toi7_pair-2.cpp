@@ -9,7 +9,7 @@ using namespace std;
 
 vector<pair<int, int>> arr;
 
-pair<int, int> t[270000];
+pair<int, double> t[270000];
 int n, c = pow(2, 18) - 1, tmp[100124];
 
 void set_t(int start, int end, int index) {
@@ -49,8 +49,9 @@ void show_t(int n) {
     cout << "\n";
 }
 
-int add(int val) {
-    int i, j, sum = 0;
+double add(int val) {
+    int i, j;
+    double sum = 0;
     for(i = 0; i < c; ) {
         if(val < t[i].x) {
             //if(val == t[i].x && i*2 < n && t[i].y > t[i*2].y + 1) continue;
@@ -70,8 +71,9 @@ int add(int val) {
     return sum;
 }
 
-int add2(int val) {
-    int i, j, sum = 0;
+double add2(int val) {
+    int i, j;
+    double sum  = 0;
     for(i = 0; i < c; ) {
         //cout << val << " " << t[i].x << " " << t[i].y << " " << i << "\n";
         if(val < t[i].x) {
@@ -92,8 +94,9 @@ int add2(int val) {
 }
 
 
-int check(int val) {
-    int i, j, sum = 0;
+double check(int val) {
+    int i, j;
+    double sum = 0;
     for(i = 0; i < c; ) {
         if(val < t[i].x) {
             i = i * 2;
