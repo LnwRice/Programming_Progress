@@ -9,11 +9,23 @@ char M_op;
 
 char find_M_op(string p, int len) {
     int i, j;
-    int c = 0, m = 999;
-    if(p[0] == '(' && p[len-1] == ')') {
-        return '(';
-    }
+    int c = 0, m = 999, r = 1;
 
+    /*/*/
+    if(p[0] == '(' && p[len-1] == ')') {
+        for(i = 0; i < len - 1; i++) {
+            if(p[i] == '(') c++;
+            if(p[i] == ')') c--;
+            if(c == 0) {
+                r = 0;
+                break;
+            }
+        }
+        if(r) return '(';
+    }
+    /**/
+
+    c = 0;
     for(i = 0; i < len; i++) {
         if(p[i] == '(') c++;
         if(p[i] == ')') c--;
@@ -26,6 +38,7 @@ char find_M_op(string p, int len) {
         }
     }
 
+    //cout << m;
     return op[m];
 }
 
@@ -115,6 +128,7 @@ void print(int cmd_len) {
     for(i = cmd_len - 1; i >= 0; i--) {
         printf("op(%d,", cmd[i]);
     }
+    if(cmd_len == 0) cout << "o";
     cout << "p";
     for(i = 0; i < cmd_len; i++) cout << ")";
     cout << "=";
@@ -150,7 +164,6 @@ int main() {
         p = str;
         run(p, 0);
     }
-    
 
     return 0;
 }
@@ -170,4 +183,27 @@ a^b*c+(d*c)^f*z+b
 a^b*c+(d*c)^f*z+b
 1
 1 1 1 0
+
+(a)
+3
+1 1 0
+1 0
+2 0
+
+(a+b)*(c+d)
+6
+0
+1 0
+2 0
+1 1 0
+1 1 1 0
+1 1 1 1 0
+
+((((a))))
+5
+1 0
+1 1 0
+1 1 1 0
+1 1 1 1 0
+1 1 1 1 1 0
 /**/

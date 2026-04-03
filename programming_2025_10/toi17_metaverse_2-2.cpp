@@ -67,7 +67,7 @@ int main() {
         min_index = l;
     }
     for(l = 1; l <= p; l++) {
-        for(i = 0; i <= k2; i++) {
+        for(i = 1; i < k2; i++) {
             tmpil = tmp[l-1][i];
 
             if(tmpil >= min_ans) {
@@ -76,7 +76,7 @@ int main() {
 
             x = node_ox[i];
             y = node_oy[i];
-            for(j = 0; j <= k2; j++) {
+            for(j = 1; j <= k2; j++) {
                 a = abs(x - node_ix[j]) + abs(y - node_iy[j]) + tmpil;
                 if(tmp[l][j] > a) {
                     tmp[l][j] = a;
