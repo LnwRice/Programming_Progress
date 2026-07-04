@@ -11,15 +11,26 @@ int main() {
     cin.tie(0);
     cout.tie(0);
 
+    // cout << -1 % 26;
+    // return 0;
+
     cin >> n;
 
     if(n % 5 != 0) {
         cout << arr[(n % 5) - 1];
+        // n % 5 != 0 ดังนั้น จะไม่ติดลบแน่ๆ
     }
     else {
-        cout << char(((n / 5) % 26) - 1 + 'A');
+        // cout << char(((n / 5) % 26) - 1 + 'A');
+        // ((n / 5) % 26) - 1 อาจจะติดลบได้
+        char c = (((n / 5) % 26) - 1 + 'A');
+        if(c < 'A') {
+            cout << "Z";
+        }
+        else {
+            cout << c;
+        }
     }
-
 
     return 0;
 }
