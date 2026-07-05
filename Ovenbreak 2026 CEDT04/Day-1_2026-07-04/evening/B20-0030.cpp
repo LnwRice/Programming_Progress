@@ -7,7 +7,7 @@ struct RICE {
     int s, e;
 };
 
-struct RICE a, b;
+struct RICE a, b, c, d;
 
 int main() {
     ios::sync_with_stdio(false);
@@ -32,7 +32,7 @@ int main() {
     cout << a.s << " " << a.e << " " << b.s << " " << b.e << "\n";
 
     if(b.s < a.s) {
-        struct RICE c = a;
+        c = a;
         a = b;
         b = c;
     }
@@ -51,3 +51,4 @@ int main() {
 
     return 0;
 }
+//ลองเขียนแบบไม่ใช้ array, loop
