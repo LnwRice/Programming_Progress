@@ -1,2 +1,2 @@
-#include <iostream> 
-main(){int n;std::cin>>n;std::cout<<"FFFFFDCBAAA"[n/10];}
+#include<cstdio>
+main(){int n;scanf("%d",&n);putchar("FFFFFDCBAAA"[n/10]);}
