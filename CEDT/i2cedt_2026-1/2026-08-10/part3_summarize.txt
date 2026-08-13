@@ -1,0 +1,50 @@
+0x0754 and at the position 0x0756 are known to be the data determining the “states” of Mario (short/tall, Normal Mario/Super Mario/Fire Mario).
+
+0x0754 : 00 มาริโอ้ใหญ่, 01 มาริโอ้ปกติ
+0x0756 : 03 Fire Mario
+
+Byte : 0x05E8 = Color of Small/Big Mario's hat + outer clothing
+Byte : 0x05E9 = Color of Small/Big Mario's skin
+Byte : 0x05EA = Color of Small/Big Mario's hair + inner clothing
+ซึ่งแบบปกติเป็น 16 27 18
+
+-----
+
+Bytes : 0x00765 to 0x00769 = "MARIO" text on top bar
+Bytes : 0x0076D to 0x00771 = "WORLD" text on top bar
+Bytes : 0x00774 to 0x00777 = "TIME" text on top bar
+Bytes : 0x09FB5 to 0x09FC2 = "©1985 NINTENDO" text on title screen
+Bytes : 0x09FE6 to 0x09FE9 = "TOP-" text on title screen
+Try to edit the word “MARIO” to your name (maximum 5 characters) and “©1985 NINTENDO” to “©2026 GROUP XX” (XX is your group number). How do you do that? Also put the screenshot here.
+
+0x00765 to 0x00769 -> 16 0A 1B 12 18
+
+A  B  C  D  E  F  G  H  I  J  K  L  M  N  O  P  Q  R  S  T U V W X Y Z
+41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53
+RICE -> 52 49 43 45
+ไม่ถูก เอาใหม่
+
+0A = 'A'
+12 = 'I'
+A  B  C  D  E  F  G  H  I  J  K  L  M  N  O  P  Q  R  S  T  U  V  W  X  Y  Z
+0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F 20 21 22 23
+RICE -> 1B 12 0C 0E
+
+
+“©1985 NINTENDO” to “©2026 GROUP 05”
+0x09FB5 to 0x09FC2 -> CF 01 09 08 05 24 17 12 17 1D 0E 17 0D 18
+ต้องแก้เป็น CF 02 00 02 06 24 10 1B 18 1E 19 24 00 05
+
+-----
+
+you can control the timer on the top right of the screen by changing memory at 0x07F8-0x07FA to your decided value. Try changing 0x07F8-0x07FA to 09 09 09 to get more idea.
+0x07F8-0x07FA -> 27 E1 45
+
+control your score by changing memory at 0x07D8-0x7DD to any value. Good Luck!
+0x07D8-0x7DD -> 16 0E 24 1D 18 24
+
+
+07ED และ 07EE (เหรียญของ P1)
+075F (World) และ 0760 (Level)
+075A (Current Player Lives)
+079F เป็น FF
