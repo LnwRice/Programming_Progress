@@ -1,0 +1,30 @@
+demo problem
+Write a program in the machine language that copy the content of the memory cell at address 0x30 and store it to the memory cell at address 0x31.
+
+https://joeledstrom.github.io/brookshear-emu/#10303031C000
+
+
+1: Problem: compute values
+Write a machine language program to swap the left hexadecimal value with the right hexadecimal value of the content of the memory cell at address 0x20. The result must be stored in the memory cell at address 0x21. For example, the value A7 should become 7A after the program completes. HINT: How do you move the rightmost bit to the leftmost position
+https://joeledstrom.github.io/brookshear-emu/#1020A0043021C000
+
+
+2: Problem: compare contents
+Write a program in the machine language to check the content of the memory cell at address 0x30. If the value is EVEN number, store value 0 to the memory cell at address 0x31. Otherwise, store value 1.
+
+อยากเอาแค่ค่าหลังสุด 1 บิต เก็บลงใน register
+AND กับ 00000001
+if(R == R0) Jump to XY
+https://joeledstrom.github.io/brookshear-emu/#1030210182013231C000
+
+
+3: Problem: loop computation
+Write a machine language program to divide the value stored in the memory cell at address 0x50 by the value in the memory cell at address 0x51. Save the result of the division in the memory cell at address 0x52. Both values are assumed to be non-zero positive integers, and the test case guarantees that the division at address 0x51 into 0x50 has no remainder, ensuring there is always a valid answer.
+
+https://joeledstrom.github.io/brookshear-emu/#1050115122002300240152125334B212B00A3352C000
+
+
+
+
+
+
