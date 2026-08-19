@@ -1,0 +1,46 @@
+ssh ubuntu@34.227.178.164
+
+sudo adduser rice
+password: richan123
+(ใช้สร้างผู้ใช้ใหม่ โดยจะมีการสร้างโฟลเดอร์ home ใหม่ไว้ใต้ /home ให้ด้วย)
+
+sudo usermod -aG sudo [USERNAME]  
+(คำอธิบาย: เป็นการเพิ่ม (-a) ชื่อผู้ใช้เข้ากลุ่ม (-G) ที่ชื่อ "sudo" เพื่อให้สามารถใช้คำนำหน้า sudo ได้)
+
+
+sudo su - [newUsername]
+sudo su - rice
+
+sudo apt-get install figlet
+
+figlet "GROUP 05" > group.txt
+
+ls -l group.txt
+// ดู permissions and ownerships
+-rw-rw-r-- 1 rice rice 276 Aug 19 07:28 group.txt
+
+sudo chown [username]:[group] ~/group.txt 
+// เปลี่ยนเจ้าของไฟล์
+sudo chown root:root ~/group.txt 
+
+try cmd: nano group.txt -> [ Error writing group.txt: Permission denied ]
+
+
+sudo chmod [permission] ~/group.txt 
+// เปลี่ยนสิทธิ์ของไฟล์ "group.txt" ให้ "ทุกคน (everyone)" สามารถ "อ่านและเขียน (read and write)" ไฟล์นี้ได้
+
+sudo chmod a+rwx ~/group.txt 
+// ใช้ sudo chmod 777 ~/group.txt ได้เหมือนกัน ตัวเลขคือกำหนด permission ของแต่ละอัน (owner, group, other)
+
+ls -l group.txt
+
+-rwxrwxrwx 1 root root 276 Aug 19 07:28 group.txt
+
+
+ข้อ 2.3: พิมพ์บอกขั้นตอน/คำสั่งทั้งหมดที่คุณใช้เพื่อสร้างไฟล์ group.txt ที่มีข้อความ figlet ซ่อนอยู่ข้างใน
+
+ข้อ 2.4: อธิบายว่าไฟล์ group.txt ที่สร้างมานั้น ตอนนี้ใครเป็นเจ้าของ และมีสิทธิ์การอ่าน/เขียน/รัน เป็นอย่างไร
+
+ข้อ 2.5: บอกผลลัพธ์ (Error) ที่เกิดขึ้น เมื่อคุณพยายามเข้าไปแก้ไฟล์ที่เป็นของ root โดยใช้บัญชีธรรมดา
+
+ข้อ 2.6: บอกคำสั่ง chmod ตัวเต็ม (พร้อมตัวเลข permission) ที่คุณใช้เพื่อเปิดสิทธิ์ให้ทุกคนอ่านและเขียนไฟล์นี้ได้

@@ -1,0 +1,62 @@
+ssh ubuntu@34.227.178.164
+
+x=3
+y=4
+echo $x
+echo $y
+echo $x$y$x$y
+echo $(($x+$y))
+iam=$(whoami)
+echo $iam
+
+Assigning value to a variable (การกำหนดค่าตัวแปร): variable=value (ห้ามมีเว้นวรรค)
+
+Use the value of a variable (การดึงค่าตัวแปรมาใช้): $variable
+
+Concatenate strings (การนำข้อความ/ตัวแปรมาต่อกัน): เขียนติดกันได้เลย เช่น $x$y
+
+Evaluating an Arithmetic expression (การคำนวณทางคณิตศาสตร์): $(($x + $y))
+// วงเล็บชั้นเดียวคือการรันคำสั่ง
+
+Capturing texts from the standard output to a variable (การดึงผลลัพธ์จากคำสั่งอื่นมาใส่ตัวแปร): $(command) หรือใช้เครื่องหมาย Grave accent `command`
+// var=$(stdout)
+// var=$(($x+$y))
+
+
+
+nano hello.sh
+
+#!/bin/bash
+echo "--------"
+echo "Hello World!"
+date
+echo "--------"
+
+Now, run the script using bash hello.sh, and see the output for yourself.
+
+ubuntu@ip-172-31-93-245:~$ bash hello.sh
+--------
+Hello World!
+Wed Aug 19 08:14:41 UTC 2026
+--------
+
+chmod +x hello.sh
+
+./hello.sh
+
+
+3.4.
+sudo apt-get install -y python3
+
+which python3
+
+-----
+nano test.py
+
+#!/usr/bin/python3
+print("Hello World")
+-----
+
+chmod +x test.py
+
+./test.py

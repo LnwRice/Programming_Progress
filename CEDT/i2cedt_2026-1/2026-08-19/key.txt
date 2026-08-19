@@ -1,0 +1,75 @@
+https://github.com/LnwRice.keys
+
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJxl8O+aYm44luVMUzgo89ATducVYqSfwDTX59OgEJ7m iamto@Rice2024
+
+
+ssh ubuntu@34.227.178.164
+
+sudo apt-get update
+sudo apt-get upgrade
+
+Now, we can install an application using:
+sudo apt-get install [APPLICATION]
+
+sudo apt install ncal
+
+
+Instance ID:
+i-03bafac9618b47654
+
+Public IPv4 address:
+44.203.192.80
+
+Private IPv4 addresses:
+172.31.93.245
+
+IPv6 address:
+–
+
+Public DNS:
+ec2-44-203-192-80.compute-1.amazonaws.com
+
+Hostname type:
+IP name: ip-172-31-93-245.ec2.internal
+
+Private IP DNS name (IPv4 only):
+ip-172-31-93-245.ec2.internal
+
+Answer private resource DNS name:
+IPv4 (A)
+
+Instance type:
+t2.micro
+
+Elastic IP addresses:
+–
+
+Auto-assigned IP address:
+44.203.192.80 [Public IP]
+
+VPC ID:
+vpc-0cbaa77e742450bb1 
+
+AWS Compute Optimizer finding:
+Opt-in to AWS Compute Optimizer for recommendations.
+
+IAM role:
+–
+
+Subnet ID:
+subnet-031e3ea5ba3f5841f 
+
+Auto Scaling Group name:
+–
+
+IMDSv2:
+Required
+
+Instance ARN:
+arn:aws:ec2:us-east-1:546916302827:instance/i-03bafac9618b47654
+
+Managed:
+false
+
+Operator:
+–

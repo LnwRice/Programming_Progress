@@ -1,0 +1,34 @@
+ssh ubuntu@34.227.178.164
+
+
+free
+free -m
+// ดูหน่วยความจำ free -m is (MB)
+
+python3
+// พิมพ์แล้วเข้าโหมด python
+
+fg %[job_number]
+// ดึง Python กลับมาด้วยคำสั่ง fg %1
+
+a = bytearray(668000*1024)
+
+
+# create a file with 1 GB of size
+sudo fallocate -l 1G /swapfile
+# set the file permission to be root-only
+sudo chmod 600 /swapfile
+# make it a swapfile
+sudo mkswap /swapfile
+# register to the system
+sudo swapon /swapfile
+# check for yourself
+free
+
+a = bytearray(1600000*1024)
+
+
+4.6 ทำให้ Swap อยู่ถาวร
+ปกติแล้วถ้าเราเปิดเครื่องใหม่ Swap จะหายไป เราต้องตั้งค่าให้ระบบเปิด Swap เองทุกครั้งที่บูตเครื่อง
+
+ใช้คำสั่ง sudo nano /etc/fstab เลื่อนลงมาบรรทัดล่างสุด แล้วพิมพ์ข้อความนี้ต่อท้ายลงไป: /swapfile none swap sw 0 0 (เว้นวรรคให้ตรงตามนี้เพื่อป้องกัน Error) จากนั้นกดเซฟและออก แล้วรันคำสั่ง sudo reboot เพื่อรีสตาร์ทเครื่อง

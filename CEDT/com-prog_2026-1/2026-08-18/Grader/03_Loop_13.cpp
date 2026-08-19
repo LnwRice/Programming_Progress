@@ -22,16 +22,28 @@ int main() {
 
     int i, j, k, c, lenw = word.length(), lens = str.length(), ans = 0;
 
-    for(i = 0; i < lens - lenw + 1; i++) {
+    for(i = 0; i + lenw <= lens; i++) {
+        if(is_rice(str[i])) continue;
         c = 1;
-        for(j = i, k = 0; j < i + lenw && j < lens; j++, k++) {
-            //cout << str[j] << " " << word[k];
+        int start = i, end = i + lenw;
+        if(c && start > 0 && !is_rice(str[start-1])) {
+            //cout << "1\n";
+            c = 0;
+        }
+        for(j = start, k = 0; j < end; j++, k++) {
+            if(!c) break;
+            //cout << str[j] << " " << word[k] << " * ";
             if(str[j] != word[k]) {
+                //cout << "2\n";
                 c = 0;
             }
         }
+        if(c && end < lens - 1 && !is_rice(str[end])) {
+            //cout << "3\n";
+            c = 0;
+        }
 
-        if(c && (i == 0 || (i > 0 && is_rice(str[i-1]))) && (i + lenw - 1 == 0 || (i + lenw - 1 > 0 && is_rice(str[i + lenw])))) {
+        if(c) {
             ans++;
             //cout << i << "\n";
         }

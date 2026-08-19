@@ -1,0 +1,19 @@
+wget https://storage.leomotors.me/compengess/nugget.tar.gz
+
+wget --user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" https://storage.leomotors.me/compengess/nugget.tar.gz
+// จำลอง User-Agent ให้เหมือนกับเบราว์เซอร์ หรือเพิ่มพารามิเตอร์เข้าไปในคำสั่ง wget
+
+ls -lh nugget.tar.gz
+
+sudo apt install webp
+
+แตกไฟล์ nugget.tar.gz
+tar -zxvf nugget.tar.gz
+
+แปลงไฟล์ (ใช้ for loop): ดึงไฟล์มาเปลี่ยนนามสกุลทีละไฟล์
+for i in *.png; do cwebp "$i" -o "${i%.png}.webp"; done
+
+บีบอัดไฟล์กลับเป็น .tar.xz
+tar -cJvf output.tar.xz *.webp
+
+ls -lh output.tar.xz
