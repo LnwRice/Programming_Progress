@@ -79,7 +79,7 @@ int main() {
     if(sum[0] == sum[1] || (sum[0] > 21 && sum[1] > 21)) {
         cout << "Draw\n" << sum[0] << " " << sum[1];
     }
-    else if(sum[0] > sum[1] || sum[1] > 21) {
+    else if(sum[0] <= 21 && (sum[0] > sum[1] || sum[1] > 21)) {
         cout << "A\n" << sum[0] << " " << sum[1];
     }
     else {
