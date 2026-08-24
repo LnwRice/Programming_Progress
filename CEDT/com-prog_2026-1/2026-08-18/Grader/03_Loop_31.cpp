@@ -28,7 +28,7 @@ int main() {
     }
     sum_n += ((n - pow(10, len_n - 1)) + 1) * len_n;
 
-    //cout << sum_m << " " << sum_n << "\n";
+    cout << sum_m << " " << sum_n << "\n";
 
     cout << (sum_n - sum_m) + len_m;
 

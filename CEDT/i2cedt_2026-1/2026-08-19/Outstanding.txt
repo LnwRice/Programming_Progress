@@ -17,3 +17,13 @@ for i in *.png; do cwebp "$i" -o "${i%.png}.webp"; done
 tar -cJvf output.tar.xz *.webp
 
 ls -lh output.tar.xz
+
+
+ssh ubuntu@34.205.73.108
+
+ใครโหลดไฟล์ nugget.tar.gz ไม่ได้ให้ โหลดมาในเครื่องตัวเอง
+https://storage.leomotors.me/compengess/nugget.tar.gz
+แล้วใช้คำสั่งนี้จากเครื่องตัวเอง
+```
+scp <file-path> ubuntu@<your-ip>:./
+```
