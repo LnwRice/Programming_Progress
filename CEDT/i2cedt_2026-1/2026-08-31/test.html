@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ฝากซื้อด้วย</title>
+    <link rel="stylesheet" type="text/css" href="./test_files/style.css">
+</head>
+<body>
+    <header>
+        <h1 id="app-name">ฝากซื้อด้วย</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2 class="section-title">รายชื่อผู้มีสิทธิ์ฝากซื้อ</h2>
+            <p class="section-subtitle">(ชื่อคนในกลุ่มที่มาร่วมทำวันนี้)</p>
+            <ul id="member-list">
+                <li>ปฐมาภรณ์ แสงอุไรพร</li>
+                <li>ปัณณวิชญ์ ประจักษ์เมือง</li>
+                <li>รวิพล วงศ์ตัว</li>
+                <li>อภิวิชญ์ ส่งศรี</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="section-title">รายการฝากซื้อ</h2>
+            <table id="main-table">
+                <thead>
+                    <tr>
+                        <th>ของที่ฝากซื้อ</th>
+                        <th>ชื่อผู้ฝากซื้อ</th>
+                        <th>ราคา (บาท)</th>
+                        <th>ดำเนินการ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>โค้กส้ม (ขวด)</td>
+                        <td>ปฐมาภรณ์ แสงอุไรพร</td>
+                        <td>18.0</td>
+                        <td><button type="button" class="delete-row">ลบ</button></td>
+                    </tr>
+                    <tr>
+                        <td>ข้าวผัดปู (เวฟด้วย)</td>
+                        <td>ปัณณวิชญ์ ประจักษ์เมือง</td>
+                        <td>45.0</td>
+                        <td><button type="button" class="delete-row">ลบ</button></td>
+                    </tr>
+                    <tr>
+                        <td>ปูอัดแพ็คเล็ก</td>
+                        <td>รวิพล วงศ์ตัว</td>
+                        <td>40.0</td>
+                        <td><button type="button" class="delete-row">ลบ</button></td>
+                    </tr>
+                    <tr>
+                        <td>น้ำทิพย์ (เอาขวดไม่ยวยยาน)</td>
+                        <td>อภิวิชญ์ ส่งศรี</td>
+                        <td>7.0</td>
+                        <td><button type="button" class="delete-row">ลบ</button></td>
+                    </tr>
+                    <tr>
+                        <td>C-Vitt มะนาว</td>
+                        <td>ปฐมาภรณ์ แสงอุไรพร</td>
+                        <td>15.50</td>
+                        <td><button type="button" class="delete-row">ลบ</button></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td><input type="text" name="item" id="item-to-add"></td>
+                        <td>
+                            <select name="user" id="name-to-add">
+                                <option value="">-- เลือกผู้ฝากซื้อ --</option>
+                                <option value="ปฐมาภรณ์ แสงอุไรพร">ปฐมาภรณ์ แสงอุไรพร</option>
+                                <option value="ปัณณวิชญ์ ประจักษ์เมือง">ปัณณวิชญ์ ประจักษ์เมือง</option>
+                                <option value="รวิพล วงศ์ตัว">รวิพล วงศ์ตัว</option>
+                                <option value="อภิวิชญ์ ส่งศรี">อภิวิชญ์ ส่งศรี</option>
+                            </select>
+                        </td>
+                        <td><input type="number" step="0.01" name="price" id="price-to-add"></td>
+                        <td><button type="button" id="add-newrow">เพิ่ม</button></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

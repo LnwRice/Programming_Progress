@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฝากซื้อด้วย - SYSTEM HUD</title>
+    <link rel="stylesheet" type="text/css" href="./test_files/style_part2.css">
+</head>
+<body>
+
+    <div class="hud-overlay"></div>
+    <div class="hud-container">
+        
+        <header class="hud-header">
+            <div class="status-beacon"></div>
+            <h1 id="app-name" data-text="ฝากซื้อด้วย">ฝากซื้อด้วย</h1>
+            <div class="system-status">SYS.LOC: ONLINE // SEC-04</div>
+        </header>
+
+        <main>
+            <!-- ส่วนผู้มีสิทธิ์ฝากซื้อ -->
+            <section class="hud-card">
+                <div class="card-corner corner-tl"></div>
+                <div class="card-corner corner-br"></div>
+                <h2 class="section-title">
+                    <span class="prefix">01 //</span> รายชื่อผู้มีสิทธิ์ฝากซื้อ
+                </h2>
+                <p class="section-subtitle">&gt;&gt; [AUTHORIZED_PERSONNEL_ONLY]</p>
+                
+                <ul id="member-list">
+                    <li><span class="badge">AGENT</span> ปฐมาภรณ์ แสงอุไรพร</li>
+                    <li><span class="badge">AGENT</span> ปัณณวิชญ์ ประจักษ์เมือง</li>
+                    <li><span class="badge">AGENT</span> รวิพล วงศ์ตัว</li>
+                    <li><span class="badge">AGENT</span> อภิวิชญ์ ส่งศรี</li>
+                </ul>
+            </section>
+
+            <!-- ส่วนรายการฝากซื้อ -->
+            <section class="hud-card">
+                <div class="card-corner corner-tl"></div>
+                <div class="card-corner corner-br"></div>
+                <h2 class="section-title">
+                    <span class="prefix">02 //</span> รายการฝากซื้อ
+                </h2>
+                <p class="section-subtitle">&gt;&gt; [PENDING_ACQUISITIONS]</p>
+                
+                <div class="table-wrapper">
+                    <table id="itemlist-table">
+                        <thead>
+                            <tr>
+                                <th>ITEM_NAME</th>
+                                <th>REQUESTER</th>
+                                <th>COST (THB)</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="item">
+                                <td><span class="item-id">#01</span> โค้กส้ม (ขวด)</td>
+                                <td>ปฐมาภรณ์ แสงอุไรพร</td>
+                                <td class="price">18.00</td>
+                                <!-- แก้ class เป็น deletebutton -->
+                                <td><button type="button" class="deletebutton">DEL</button></td>
+                            </tr>
+                            <tr class="item">
+                                <td><span class="item-id">#02</span> ข้าวผัดปู (เวฟด้วย)</td>
+                                <td>ปัณณวิชญ์ ประจักษ์เมือง</td>
+                                <td class="price">45.00</td>
+                                <td><button type="button" class="deletebutton">DEL</button></td>
+                            </tr>
+                            <tr class="item">
+                                <td><span class="item-id">#03</span> ปูอัดแพ็คเล็ก</td>
+                                <td>รวิพล วงศ์ตัว</td>
+                                <td class="price">40.00</td>
+                                <td><button type="button" class="deletebutton">DEL</button></td>
+                            </tr>
+                            <tr class="item">
+                                <td><span class="item-id">#04</span> น้ำทิพย์ (เอาขวดไม่ยวยยาน)</td>
+                                <td>อภิวิชญ์ ส่งศรี</td>
+                                <td class="price">7.00</td>
+                                <td><button type="button" class="deletebutton">DEL</button></td>
+                            </tr>
+                            <tr class="item">
+                                <td><span class="item-id">#05</span> C-Vitt มะนาว</td>
+                                <td>ปฐมาภรณ์ แสงอุไรพร</td>
+                                <td class="price">15.50</td>
+                                <td><button type="button" class="deletebutton">DEL</button></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td><input type="text" name="item" id="itemname-input" placeholder="ENTER_ITEM..."></td>
+                                <td>
+                                    <select name="user" id="name-to-add">
+                                        <option value="">-- SELECT AGENT --</option>
+                                        <option value="ปฐมาภรณ์ แสงอุไรพร">ปฐมาภรณ์ แสงอุไรพร</option>
+                                        <option value="ปัณณวิชญ์ ประจักษ์เมือง">ปัณณวิชญ์ ประจักษ์เมือง</option>
+                                        <option value="รวิพล วงศ์ตัว">รวิพล วงศ์ตัว</option>
+                                        <option value="อภิวิชญ์ ส่งศรี">อภิวิชญ์ ส่งศรี</option>
+                                    </select>
+                                </td>
+                                <td><input type="number" step="0.01" name="price" id="price-to-add" placeholder="0.00"></td>
+                                <td><button type="button" id="addbutton">ADD</button></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="./test_files/part3.js"></script>
+</body>
+</html>
