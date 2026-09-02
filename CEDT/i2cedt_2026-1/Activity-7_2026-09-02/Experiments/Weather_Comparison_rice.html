@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather Comparison</title>
+  <style>
+    .container {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card {
+      flex: 1;
+      border: 1px solid #ccc;
+      padding: 15px;
+      white-space: pre-wrap;
+      max-width: 200px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    #card1 {
+      border-color: #2900f6;
+      color: #2900f6;
+      background-color: #e5e7ff;
+    }
+    #card2 {
+      border-color: #f60000;
+      color: #f60000;
+      background-color: #f9dfdf; 
+    }
+  </style>
+</head>
+<body>
+  <h1>Weather Comparison</h1>
+  <input id="city-input1" type="text" value="Bangkok">
+  <label>  vs  </label>
+  <input id="city-input2" type="text" value="Tokyo">
+  <button id="compare-btn">Compare</button>
+  
+  <div class="container">
+    <div id="card1" class="card">Enter city 1 and click Compare</div>
+    <div id="card2" class="card">Enter city 2 and click Compare</div>
+  </div>
+  
+  <div id="result" style="margin-top: 20px;"></div>
+
+  <script>
+    const cityInput1 = document.getElementById("city-input1");
+    const cityInput2 = document.getElementById("city-input2");
+    const compareBtn = document.getElementById("compare-btn");
+    const card1 = document.getElementById("card1");
+    const card2 = document.getElementById("card2");
+    const result = document.getElementById("result");
+
+    compareBtn.addEventListener("click", async () => {
+      const city1 = cityInput1.value;
+      const city2 = cityInput2.value;
+
+      try {
+        const data1 = await fetchWeatherData(city1);
+        const data2 = await fetchWeatherData(city2);
+
+        if (data1) {
+          card1.innerText = `City: ${data1.city}\nCountry: ${data1.country}\nTemperature: ${data1.temperature}${data1.unit}`;
+        } else {
+          card1.innerText = "Not Found";
+        }
+
+        if (data2) {
+          card2.innerText = `City: ${data2.city}\nCountry: ${data2.country}\nTemperature: ${data2.temperature}${data2.unit}`;
+        } else {
+          card2.innerText = "Not Found";
+        }
+
+        if (data1 && data2) {
+          const tempDiff = Math.abs(data1.temperature - data2.temperature);
+          const warmer = data1.temperature > data2.temperature ? data1.city : data2.city;
+          const cooler = data1.temperature > data2.temperature ? data2.city : data1.city;
+          result.innerText = `${warmer} is warmer than ${cooler} by ${tempDiff.toFixed(1)}°C`;
+        } else {
+          result.innerText = "";
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        card1.innerText = "Error";
+        card2.innerText = "Error";
+        result.innerText = "";
+      }
+    });
+
+    async function fetchWeatherData(city) {
+      try {
+        const url = "https://geocoding-api.open-meteo.com/v1/search?name=" + city + "&count=1";
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.results && data.results.length > 0) {
+          const latitude = data.results[0].latitude;
+          const longitude = data.results[0].longitude;
+
+          const url2 = "https://api.open-meteo.com/v1/forecast?latitude=" + latitude + "&longitude=" + longitude + "&current=temperature_2m";
+          const response2 = await fetch(url2);
+          const data2 = await response2.json();
+
+          return {
+            city: data.results[0].name,
+            country: data.results[0].country,
+            temperature: data2.current.temperature_2m,
+            unit: data2.current_units.temperature_2m
+          };
+        }
+        return null;
+      } catch (error) {
+        console.error("Error fetching weather data for " + city + ":", error);
+        return null;
+      }
+    }
+  </script>
+
+</body>
+</html>
