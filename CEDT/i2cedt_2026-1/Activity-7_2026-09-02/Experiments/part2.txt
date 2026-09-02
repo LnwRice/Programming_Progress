@@ -1,0 +1,2 @@
+2.1.2.
+https://api.open-meteo.com/v1/forecast?latitude=13.75398&longitude=100.50144&current=temperature_2m

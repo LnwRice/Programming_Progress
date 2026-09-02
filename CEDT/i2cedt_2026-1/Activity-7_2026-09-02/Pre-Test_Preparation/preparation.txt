@@ -17,3 +17,9 @@ Example:
 })
 คำสั่ง .then() ตัวแรก จะแปลงข้อมูลเป็น JSON แล้วส่งต่อ (Return) ผลลัพธ์นั้นไปยัง .then() ตัวถัดไป
 ดังนั้นตั้งชื่ออื่นได้
+
+
+
+
+fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
+    .then(data => console.log(data));

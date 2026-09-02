@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- saved from url=(0153)https://mycourseville-default.s3.ap-southeast-1.amazonaws.com/useruploaded_course_files/2026_1/86151/materials/mediacapture_starter-1-17882407550914.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Webcam Capture</title>
+    <style>
+        body {
+            text-align: center;
+        }
+
+        #video-panel {
+            border: 1px solid black;
+            background-color: #AAAAAA;
+        }
+
+        #captured-image {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Webcam Capture</h1>
+    <div>
+        <p>Webcam Feed</p>
+        <video id="video-panel" width="400" height="300" autoplay="" playsinline=""></video>
+    </div>
+    <button id="capture-btn">Capture Image</button>
+    <div id="status-text">Ready</div>
+    <div>
+        <p>Captured Image</p>
+        <canvas id="captured-image" width="400" height="300"></canvas>
+    </div>
+
+    <script>
+        const video = document.getElementById('video-panel');
+        const canvas = document.getElementById('captured-image');
+        const captureBtn = document.getElementById('capture-btn');
+        const statusTxt = document.getElementById('status-text');
+
+        // Access webcam stream
+        // TO BE IMPLEMENTED
+        navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: true
+        })
+        .then(stream => {
+            // ผู้ใช้อนุญาต - นำ stream ไปแสดงในแท็ก video
+            const videoElement = document.querySelector('video');
+            videoElement.srcObject = stream;
+        })
+        .catch(error => {
+            // ผู้ใช้ปฏิเสธ หรือเกิดข้อผิดพลาด
+            console.log('ไม่สามารถเข้าถึงกล้อง:', error);
+        });
+
+        // Capture image on button click
+        captureBtn.addEventListener('click', () => {
+            // TO BE IMPLEMENTED
+            statusTxt.innerText = "Clicked.";
+            setTimeout(() => {
+            statusTxt.innerText = "Ready";
+            }, 2000);
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- saved from url=(0140)https://mycourseville-default.s3.ap-southeast-1.amazonaws.com/useruploaded_course_files/2026_1/86151/materials/geocode-1-17877124071874.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>Geocoding API</title>
+</head>
+<body>
+  <h1>Geocoding API</h1>
+  <input id="city-input" type="text" value="Bangkok">
+  <button id="search-btn">Search</button>
+  <pre id="result"></pre>
+
+  <script>
+    const cityInput = document.getElementById("city-input");
+    const searchBtn = document.getElementById("search-btn");
+    const result = document.getElementById("result");
+
+    searchBtn.addEventListener("click", async () => {
+      const city = cityInput.value;
+      const url = "https://geocoding-api.open-meteo.com/v1/search?name=" + city + "&count=1";
+      const response = await fetch(url);
+      const data = await response.json();
+
+      console.log(response);
+      console.log(data);
+
+      result.innerText = JSON.stringify(data, null, 2);
+    });
+  </script>
+
+</body></html>

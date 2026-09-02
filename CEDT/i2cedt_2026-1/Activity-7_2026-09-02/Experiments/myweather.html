@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- saved from url=(0125)file:///C:/Users/iamto/Desktop/Programming%20Proguess/CEDT/i2cedt_2026-1/Activity-7_2026-09-02/Experiments/Geocoding_API.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>Geocoding API</title>
+</head>
+<body>
+  <h1>Geocoding API</h1>
+  <input id="city-input" type="text" value="Bangkok">
+  <button id="search-btn">Search</button>
+  <!---->
+  <pre id="result">{<br>  "results": [<br>    {<br>      "id": 1609350,<br>      "name": "Bangkok",<br>      "latitude": 13.75398,<br>      "longitude": 100.50144,<br>      "elevation": 12,<br>      "feature_code": "PPLC",<br>      "country_code": "TH",<br>      "admin1_id": 1609348,<br>      "timezone": "Asia/Bangkok",<br>      "population": 5104476,<br>      "country_id": 1605651,<br>      "country": "Thailand",<br>      "admin1": "Bangkok"<br>    }<br>  ],<br>  "generationtime_ms": 0.2245903<br>}</pre>
+
+  <script>
+    const cityInput = document.getElementById("city-input");
+    const searchBtn = document.getElementById("search-btn");
+    const result = document.getElementById("result");
+
+    searchBtn.addEventListener("click", async () => {
+      const city = cityInput.value;
+      const url = "https://geocoding-api.open-meteo.com/v1/search?name=" + city + "&count=1";
+      const response = await fetch(url);
+      const data = await response.json();
+
+      console.log(response);
+      console.log(data);
+
+      if(data.results && data.results.length > 0) {
+        const latitude = data.results[0].latitude;
+        const longitude = data.results[0].longitude;
+        
+        const url2 = "https://api.open-meteo.com/v1/forecast?latitude=" + latitude + "&longitude=" + longitude + "&current=temperature_2m"
+        const response2 = await fetch(url2);
+        const data2 = await response2.json();
+
+        console.log(response2);
+        console.log(data2);
+        
+        //result.innerText = JSON.stringify(data, null, 2);
+        result.innerText = `
+  City: ${data.results[0].name}
+  Country: ${data.results[0].country}
+  Latitude: ${data.results[0].latitude}
+  Longitude: ${data.results[0].longitude}
+  Current Temperature: ${data2.current.temperature_2m}
+  Temperature Unit: ${data2.current_units.temperature_2m}
+        `;
+        //cityNameElement.innerText = ...;
+        //temperatureElement.innerText = ...;
+      }
+      else {
+        result.innerText = "Not Found";
+      }
+    });
+  </script>
+
+</body></html>

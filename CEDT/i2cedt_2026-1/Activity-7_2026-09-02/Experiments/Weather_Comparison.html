@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Comparison</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      max-width: 900px;
+      width: 100%;
+    }
+    
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 2.5em;
+    }
+    
+    .input-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    
+    .input-section input {
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1em;
+      width: 200px;
+      transition: border-color 0.3s;
+    }
+    
+    .input-section input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    
+    .vs-label {
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #667eea;
+    }
+    
+    .compare-btn {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-weight: bold;
+    }
+    
+    .compare-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .compare-btn:active {
+      transform: translateY(0);
+    }
+    
+    .results-section {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .weather-card {
+      flex: 1;
+      min-width: 250px;
+      max-width: 350px;
+      padding: 25px;
+      border-radius: 10px;
+      border: 3px solid;
+      background: #f9f9f9;
+      text-align: center;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .weather-card.city1 {
+      border-color: #ff4757;
+      background: rgba(255, 71, 87, 0.05);
+    }
+    
+    .weather-card.city2 {
+      border-color: #0066ff;
+      background: rgba(0, 102, 255, 0.05);
+    }
+    
+    .weather-card h2 {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    
+    .weather-card .country {
+      font-size: 0.9em;
+      color: #666;
+      margin-bottom: 15px;
+    }
+    
+    .temperature {
+      font-size: 2em;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+    
+    .city1 .temperature {
+      color: #ff4757;
+    }
+    
+    .city2 .temperature {
+      color: #0066ff;
+    }
+    
+    .comparison-section {
+      background: #f0f0f0;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .comparison-text {
+      font-size: 1.1em;
+      color: #333;
+      font-weight: bold;
+    }
+    
+    .error-message {
+      color: #ff4757;
+      font-weight: bold;
+    }
+    
+    .loading {
+      text-align: center;
+      color: #667eea;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Weather Comparison</h1>
+    
+    <div class="input-section">
+      <input type="text" id="city-input1" placeholder="Enter city name" value="Bangkok">
+      <span class="vs-label">VS</span>
+      <input type="text" id="city-input2" placeholder="Enter city name" value="Tokyo">
+      <button class="compare-btn" id="compare-btn">Compare</button>
+    </div>
+    
+    <div class="results-section">
+      <div class="weather-card city1" id="card1">
+        <p>Enter a city name and click Compare</p>
+      </div>
+      <div class="weather-card city2" id="card2">
+        <p>Enter a city name and click Compare</p>
+      </div>
+    </div>
+    
+    <div class="comparison-section">
+      <div id="comparison-result">Click Compare to see results</div>
+    </div>
+  </div>
+
+  <script>
+    const cityInput1 = document.getElementById("city-input1");
+    const cityInput2 = document.getElementById("city-input2");
+    const compareBtn = document.getElementById("compare-btn");
+    const card1 = document.getElementById("card1");
+    const card2 = document.getElementById("card2");
+    const comparisonResult = document.getElementById("comparison-result");
+
+    compareBtn.addEventListener("click", async () => {
+      // Show loading state
+      card1.innerHTML = '<p class="loading">Loading...</p>';
+      card2.innerHTML = '<p class="loading">Loading...</p>';
+      comparisonResult.innerHTML = '<p class="loading">Fetching data...</p>';
+
+      try {
+        // Fetch weather data for both cities
+        const city1Data = await fetchWeatherData(cityInput1.value);
+        const city2Data = await fetchWeatherData(cityInput2.value);
+
+        // Display results
+        displayWeatherCard(card1, city1Data, 'city1');
+        displayWeatherCard(card2, city2Data, 'city2');
+
+        // Display comparison
+        if (city1Data && city2Data) {
+          displayComparison(city1Data, city2Data);
+        } else {
+          comparisonResult.innerHTML = '';
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        card1.innerHTML = '<p class="error-message">Error fetching data</p>';
+        card2.innerHTML = '<p class="error-message">Error fetching data</p>';
+        comparisonResult.innerHTML = '';
+      }
+    });
+
+    async function fetchWeatherData(city) {
+      try {
+        // Fetch geocoding data
+        const geoUrl = "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1";
+        const geoResponse = await fetch(geoUrl);
+        const geoData = await geoResponse.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+          return null;
+        }
+
+        const latitude = geoData.results[0].latitude;
+        const longitude = geoData.results[0].longitude;
+
+        // Fetch weather data
+        const weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + latitude + "&longitude=" + longitude + "&current=temperature_2m";
+        const weatherResponse = await fetch(weatherUrl);
+        const weatherData = await weatherResponse.json();
+
+        return {
+          city: geoData.results[0].name,
+          country: geoData.results[0].country,
+          temperature: weatherData.current.temperature_2m,
+          unit: weatherData.current_units.temperature_2m
+        };
+      } catch (error) {
+        console.error("Error fetching weather data for " + city + ":", error);
+        return null;
+      }
+    }
+
+    function displayWeatherCard(card, data, cityClass) {
+      if (!data) {
+        card.className = `weather-card ${cityClass}`;
+        card.innerHTML = `<p class="error-message">Could not find weather data for this city</p>`;
+        return;
+      }
+
+      card.className = `weather-card ${cityClass}`;
+      card.innerHTML = `
+        <h2>${data.city}</h2>
+        <p class="country">${data.country}</p>
+        <p class="temperature">${data.temperature}${data.unit}</p>
+      `;
+    }
+
+    function displayComparison(city1Data, city2Data) {
+      const tempDifference = Math.abs(city1Data.temperature - city2Data.temperature);
+      const isCity1Warmer = city1Data.temperature > city2Data.temperature;
+      const warmerCity = isCity1Warmer ? city1Data.city : city2Data.city;
+      const coolerCity = isCity1Warmer ? city2Data.city : city1Data.city;
+
+      const comparisonText = `${warmerCity} is warmer than ${coolerCity} by ${tempDifference.toFixed(1)}°C`;
+      comparisonResult.innerHTML = `<p class="comparison-text">${comparisonText}</p>`;
+    }
+  </script>
+</body>
+</html>
