@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather Comparison</title>
+</head>
+<body>
+  <h1>Weather Comparison</h1>
+  
+  <div>
+    <input type="text" id="city-input1" placeholder="Enter city name" value="Bangkok">
+    VS
+    <input type="text" id="city-input2" placeholder="Enter city name" value="Tokyo">
+    <button id="compare-btn">Compare</button>
+  </div>
+  
+  <div>
+    <div id="card1" style="border: 1px solid #999; padding: 10px; margin: 10px 0;">Enter a city name and click Compare</div>
+    <div id="card2" style="border: 1px solid #999; padding: 10px; margin: 10px 0;">Enter a city name and click Compare</div>
+  </div>
+  
+  <div id="comparison-result" style="border: 1px solid #999; padding: 10px; margin: 10px 0;">Click Compare to see results</div>
+
+  <script>
+    const cityInput1 = document.getElementById("city-input1");
+    const cityInput2 = document.getElementById("city-input2");
+    const compareBtn = document.getElementById("compare-btn");
+    const card1 = document.getElementById("card1");
+    const card2 = document.getElementById("card2");
+    const comparisonResult = document.getElementById("comparison-result");
+
+    compareBtn.addEventListener("click", async () => {
+      try {
+        const city1Data = await fetchWeatherData(cityInput1.value);
+        const city2Data = await fetchWeatherData(cityInput2.value);
+
+        displayWeatherCard(card1, city1Data);
+        displayWeatherCard(card2, city2Data);
+
+        if (city1Data && city2Data) {
+          displayComparison(city1Data, city2Data);
+        } else {
+          comparisonResult.textContent = "";
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        card1.textContent = "Error fetching data";
+        card2.textContent = "Error fetching data";
+        comparisonResult.textContent = "";
+      }
+    });
+
+    async function fetchWeatherData(city) {
+      try {
+        const geoUrl = "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1";
+        const geoResponse = await fetch(geoUrl);
+        const geoData = await geoResponse.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+          return null;
+        }
+
+        const latitude = geoData.results[0].latitude;
+        const longitude = geoData.results[0].longitude;
+
+        const weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + latitude + "&longitude=" + longitude + "&current=temperature_2m";
+        const weatherResponse = await fetch(weatherUrl);
+        const weatherData = await weatherResponse.json();
+
+        return {
+          city: geoData.results[0].name,
+          country: geoData.results[0].country,
+          temperature: weatherData.current.temperature_2m,
+          unit: weatherData.current_units.temperature_2m
+        };
+      } catch (error) {
+        console.error("Error fetching weather data for " + city + ":", error);
+        return null;
+      }
+    }
+
+    function displayWeatherCard(card, data) {
+      if (!data) {
+        card.textContent = "Could not find weather data for this city";
+        return;
+      }
+
+      card.textContent = data.city + " (" + data.country + ")\n" + data.temperature + data.unit;
+    }
+
+    function displayComparison(city1Data, city2Data) {
+      const tempDifference = Math.abs(city1Data.temperature - city2Data.temperature);
+      const isCity1Warmer = city1Data.temperature > city2Data.temperature;
+      const warmerCity = isCity1Warmer ? city1Data.city : city2Data.city;
+      const coolerCity = isCity1Warmer ? city2Data.city : city1Data.city;
+
+      const comparisonText = warmerCity + " is warmer than " + coolerCity + " by " + tempDifference.toFixed(1) + "°C";
+      comparisonResult.textContent = comparisonText;
+    }
+  </script>
+</body>
+</html>
