@@ -1,0 +1,19 @@
+fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
+    .then(response => response.json())
+    .then(data => console.log(data));
+
+ดึงข้อมูล (Request) จากเซิร์ฟเวอร์แบบอะซิงโครนัส (Asynchronous)
+
+1. ส่งคำสั่ง (HTTP Request) ไปขอข้อมูลของตัวละคร Pikachu จาก Pokémon API ตาม URL ที่กำหนด
+        2. เมื่อเซิร์ฟเวอร์ส่งข้อมูลกลับมา (response) จะทำการแปลงข้อมูลดิบนั้นให้อยู่ในรูปแบบ JSON (JavaScript Object Notation)
+        3. นำข้อมูลที่แปลงเสร็จแล้ว (เก็บไว้ในตัวแปร data) มาแสดงผลออกทาง Console ของบราวเซอร์ ทำให้เราสามารถคลิกดูรายละเอียดทั้งหมด เช่น ค่า id, ชื่อ, สถิติ
+
+Example:
+.then( function(response) {
+    return response.json();
+})
+.then( function(data) {
+    console.log(data);
+})
+คำสั่ง .then() ตัวแรก จะแปลงข้อมูลเป็น JSON แล้วส่งต่อ (Return) ผลลัพธ์นั้นไปยัง .then() ตัวถัดไป
+ดังนั้นตั้งชื่ออื่นได้
