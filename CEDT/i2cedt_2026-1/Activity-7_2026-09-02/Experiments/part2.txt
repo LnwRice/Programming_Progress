@@ -1,2 +1,8 @@
 2.1.2.
 https://api.open-meteo.com/v1/forecast?latitude=13.75398&longitude=100.50144&current=temperature_2m
+
+ลอง เชียงใหม่ ไทย
+Latitude: 18.7904
+Longitude: 98.9847
+
+https://api.open-meteo.com/v1/forecast?latitude=18.7904&longitude=98.9847&current=temperature_2m

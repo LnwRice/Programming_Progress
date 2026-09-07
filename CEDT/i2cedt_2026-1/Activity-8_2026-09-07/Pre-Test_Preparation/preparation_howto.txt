@@ -1,0 +1,229 @@
+สรุปขั้นตอนการทำตามเอกสารเตรียมความพร้อม (**Preparation**) ของ **Activity 8: Web Development III (Backend Development)** แบบละเอียดและเป็นลำดับขั้นตอน เพื่อให้คุณเตรียมตัวทำตามได้ง่ายๆ ดังนี้ครับ:
+
+---
+
+### ขั้นตอนที่ 1: เตรียม AWS EC2 Instance ใหม่
+
+เนื่องจากกิจกรรมนี้ต้องรัน VS Code บนเครื่องเซิร์ฟเวอร์ด้วย เครื่องเก่าแบบ 1 vCore / 1 GB จะไม่พอใช้
+
+1. เข้าไปที่ AWS Console แล้วสร้าง EC2 Instance ใหม่
+
+
+2. เลือกขนาด (Instance Type) เป็น **`t2.large`** *(ระวังการใช้บริการเกิน Free Tier แต่สำหรับกิจกรรมนี้ทางอาจารย์ระบุว่าไม่เกินโควตาแน่นอน เว้นแต่จะใช้ใหญ่กว่า `t2.large`)*
+
+
+3. ขยาย Storage เพิ่มเป็นอย่างน้อย **30 GB**
+
+4. **ตั้งค่า Security Group (Inbound Rules):**
+
+* ไปที่แท็บ **Security** ของ EC2 แล้วคลิกเข้าไปที่ Security Group
+
+
+* เลือก **Edit inbound rules**
+
+* กด **Add rule** เลือก Type เป็น **Custom TCP**, ช่อง Port range ใส่ **`3221-3222`**, และช่อง Source เลือกเป็น **Anywhere-IPv4** (`0.0.0.0/0`) แล้วกด Save rules
+
+
+* *(ข้อควรระวัง: ถ้าต่อ ChulaWiFi อยู่แล้วต่อ Public IP ไม่ติด ให้ลองเปลี่ยนไปใช้เน็ตมือถือหรือฮอตสปอตดูครับ)*
+
+
+
+
+---
+
+### ขั้นตอนที่ 2: เชื่อมต่อ VS Code เข้ากับ EC2 ผ่าน SSH
+
+1. ในโปรแกรม VS Code ให้ไปที่เมนู Extensions ฝั่งซ้าย แล้วค้นหาและติดตั้ง **Remote - SSH** (เวอร์ชัน 0.113.1)
+
+
+2. คลิกที่ไอคอน **Remote Explorer** (รูปล่างสุดซ้ายมือ) -> โหมด SSH -> คลิกเครื่องหมาย **`+`** (New Remote)
+
+
+3. พิมพ์คำสั่งเชื่อมต่อ: `ssh ubuntu@<IP_ADDRESS_ของ_EC2>`
+
+4. เลือกแพลตฟอร์มเป็น **Linux** แล้วกด Confirm จากนั้นคลิกไอคอนเชื่อมต่อเข้า Current Window
+
+
+5. เมื่อเข้ามาแล้ว ให้เปิด Terminal ใน VS Code (`Ctrl + J` หรือ `Terminal > New Terminal`) แล้วอัปเดตระบบด้วยคำสั่ง:
+
+
+```bash
+sudo apt update -y && sudo apt upgrade -y
+
+```
+
+
+
+---
+
+### ขั้นตอนที่ 3: สร้าง Workspace และย้ายไฟล์โปรเจกต์
+
+1. ใน Terminal ของ VS Code ให้สร้างโฟลเดอร์สำหรับทำงานชื่อ `activity-8`:
+
+
+```bash
+mkdir activity-8
+
+```
+
+
+2. ไปที่เมนู **File > Open Folder** ใน VS Code แล้วเลือกเปิดโฟลเดอร์ `activity-8` ที่เพิ่งสร้างขึ้นมา
+
+
+3. ดาวน์โหลดซอร์สโค้ดจากลิงก์ที่อาจารย์เตรียมไว้ให้ในกิจกรรม
+
+
+4. ทำการ **Drag & Drop (ลากวาง)** โฟลเดอร์ `frontend`, `backend` และไฟล์ `prettier.config.mjs` เข้ามาไว้ในหน้าต่าง VS Code เพื่ออัปโหลดไฟล์ทั้งหมดขึ้นไปบน EC2
+
+
+
+---
+
+### ขั้นตอนที่ 4: ติดตั้ง Node.js ผ่าน NVM
+
+1. ติดตั้ง Node Version Manager (nvm) ด้วยคำสั่งใน Terminal:
+
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
+
+```
+
+
+2. รีสตาร์ท Terminal หรือ Reconnect SSH ใหม่
+3. ติดตั้ง Node.js เวอร์ชัน 24 LTS (ตามที่กำหนดในคู่ใช้ alias `lts/krypton`):
+
+
+```bash
+nvm install lts/krypton
+
+```
+
+
+4. ตรวจสอบความถูกต้องว่าติดตั้งสำเร็จไหมด้วยคำสั่ง `node -v` (ควรแสดงผลเป็น v24.xx.x)
+
+
+
+---
+
+### ขั้นตอนที่ 5: ตั้งค่าและรัน Backend Application
+
+1. เปิด Terminal ใหม่ แล้วเข้าไปที่โฟลเดอร์ backend:
+
+
+```bash
+cd backend
+
+```
+
+
+2. ติดตั้งแพ็กเกจที่จำเป็นทั้งหมดของโปรเจกต์:
+
+
+```bash
+npm install
+
+```
+
+
+3. สตาร์ท Backend ด้วยคำสั่ง:
+
+
+```bash
+npm start
+
+```
+
+
+4. **ทดสอบระบบ:** เปิด Terminal อีกอันแล้วลองยิง request เช็กดูว่าทำงานไหม:
+
+
+```bash
+curl http://localhost:3222/items
+
+```
+
+
+*(ควรได้ผลลัพธ์เป็นโครงสร้าง JSON เปล่าๆ เช่น `[ ]` กลับมา)*
+
+
+---
+
+### ขั้นตอนที่ 6: ตั้งค่าและรัน Frontend Application
+
+1. เปิด Terminal ใหม่ แล้วเข้าไปที่โฟลเดอร์ frontend:
+
+
+```bash
+cd frontend
+
+```
+
+
+2. ติดตั้งแพ็กเกจของ Frontend:
+
+
+```bash
+npm install
+
+```
+
+
+3. **ตั้งค่าคอนฟิก (`public/scripts/config.js`):**
+* แก้ไขตัวแปร `BACKEND_URL` ให้ชี้ไปที่ IP ของ EC2 และพอร์ต backend (เช่น `http://<YOUR_EC2_PUBLIC_IPV4>:3222`)
+
+
+* ใส่รายชื่อสมาชิกในกลุ่มลงในตัวแปร `MEMBERS`
+
+
+
+4. รัน Frontend:
+
+
+```bash
+npm start
+
+```
+
+
+5. ลองเปิดเว็บ Browser บนเครื่องเรา แล้วเข้าไปที่ `http://<YOUR_EC2_PUBLIC_IPV4>:3221` เพื่อใช้งานหน้าเว็บ
+
+
+
+---
+
+### ขั้นตอนที่ 7: ใช้ Tmux เพื่อรันแอปพลิเคชันค้างไว้เบื้องหลัง
+
+เนื่องจากถ้าเราปิด Terminal ไป แอปจะหยุดทำงาน เราจึงต้องใช้ `tmux` ช่วยจัดการ:
+
+1. ติดตั้ง tmux (ถ้ายังไม่มี):
+
+
+```bash
+sudo apt install tmux
+
+```
+
+
+2. สร้าง Session ใหม่:
+
+
+```bash
+tmux new
+
+```
+
+
+3. รันคำสั่งเปิดแอปในนี้ (เช่น `npm start`)
+
+
+4. **วิธีซ่อน/ออกจากการดูหน้าจอ (Detach):** กดปุ่ม `Ctrl + b` พร้อมกัน ปล่อยมือ แล้วกดปุ่ม `d` แอปจะยังรันต่อไปเบื้องหลัง
+
+
+5. หากต้องการกลับเข้ามาดูหน้าจอเดิมอีกครั้ง ให้ใช้คำสั่งดู session และ attach เข้าไป:
+
+
+```bash
+tmux attach-session -t <SESSION_ID>
+
+```

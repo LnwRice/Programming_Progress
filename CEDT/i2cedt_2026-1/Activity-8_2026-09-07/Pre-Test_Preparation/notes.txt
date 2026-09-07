@@ -1,0 +1,133 @@
+ssh ubuntu@54.224.194.31
+
+กดปุ่ม Ctrl + Shift + P ใน VS Code แล้วพิมพ์คำสั่งว่า Open SSH Configuration File แล้วกด Enter
+config พวก key, ip
+
+
+ทดสอบระบบ เปิด Terminal แล้วลองยิง request เช็กดูว่าทำงานไหม
+curl.exe http://localhost:3222/items
+(ควรได้ผลลัพธ์เป็นโครงสร้าง JSON เปล่าๆ เช่น '[ ]' กลับมา)
+
+
+
+ตั้งค่าคอนฟิก ('public/scripts/config.js')
+*แก้ไขตัวแปร 'BACKEND_URL' ให้ชี้ไปที่ IP ของ EC2 และพอร์ต backend (เช่น 'http://<YOUR_EC2_PUBLIC_IPV4>:3222')
+http://localhost:3222 -> http://54.224.194.31:3222 *ต้อง port 3221 (frontend)
+
+
+"Jiraphorn Santhalunai",
+"Kirati Pothidang",
+"Phuwit Wanichanai",
+"Pathamaporn Saeng-Uraiporn",
+"Kantavee Thipsoonthornsak"
+
+
+
+เนื่องจากถ้าเราปิด Terminal ไป แอปจะหยุดทำงาน เราจึงต้องใช้ tmux ช่วยจัดการ
+
+- สร้าง Session ใหม่:
+
+```bash
+tmux new
+
+```
+
+- รันคำสั่งเปิดแอปในนี้ (เช่น 'npm start')
+
+- วิธีซ่อน/ออกจากการดูหน้าจอ (Detach): กดปุ่ม 'Ctrl + b' ปล่อยมือ แล้วกดปุ่ม 'd' แอปจะยังรันต่อไปเบื้องหลัง
+
+- หากต้องการกลับเข้ามาดูหน้าจอเดิมอีกครั้ง ให้ใช้คำสั่งดู session และ attach เข้าไป
+
+```bash
+tmux attach-session -t <SESSION_ID>
+หรือแบบสั้น tmux a -t 0
+// 0 คือ <SESSION_ID>
+
+```
+
+bash 'tmux ls' ดู <SESSION_ID>
+ข้อความที่อยู่หน้าสุด ก่อนเครื่องหมาย : คือ <SESSION_ID> หรือชื่อ Session
+
+// กรณีที่มี Session เปิดอยู่แค่ตัวเดียว สามารถพิมพ์แค่ tmux a หรือ tmux attach โดยไม่ต้องใส่ -t <SESSION_ID> ระบบจะดึง Session นั้นขึ้นมาให้ทันที
+
+
+
+// init git
+git remote add origin https://github.com/LnwRice/i2cedt-activity-8.git
+git branch -M main
+git push -u origin main
+
+
+// สร้างและสลับไปใช้ branch ใหม่เพื่อไม่ให้กระทบกับ branch หลัก (main)
+git checkout -b feature/test-edit
+
+// ดูว่ามีแก้ตรงไหนบ้าง
+git status
+git diff
+
+// Commit และ Push Branch ใหม่ขึ้น GitHub
+git add .
+git commit -m "test branch"
+git push -u origin feature/test-edit
+
+// สลับกลับมา branch main และลบ branch ทดลอง (ไม่เซฟ)
+git checkout main
+git branch -d feature/test-edit
+
+// สลับกลับมา branch main และลบ branch ทดลอง (เซฟ)
+git checkout main
+git merge feature/test-edit
+git push origin main
+git branch -d feature/test-edit
+
+
+คำสั่งตรวจสอบสถานะและบันทึก (Basic Workflow)
+
+git status : ตรวจสอบสถานะของไฟล์ทั้งหมดในโฟลเดอร์ (ดูไฟล์ใหม่/ไฟล์ที่แก้ไข/ไฟล์ยังไม่ได้ Track)
+
+git add <file> : เพิ่มไฟล์ที่เลือกเข้า Staging Area
+
+git add . : เพิ่มไฟล์ทั้งหมดในโฟลเดอร์เข้า Staging Area
+
+git commit -m "ข้อความอธิบาย" : บันทึกการเปลี่ยนแปลงจาก Staging Area เข้า Git History
+
+git log : ดูประวัติรายการ Commit ที่เคยบันทึกไว้
+
+
+คำสั่งจัดการ Remote (GitHub / GitLab)
+
+git remote -v : ตรวจสอบ URL ของ Remote Repository ที่เชื่อมต่ออยู่
+
+git remote add origin <URL> : ผูกโปรเจกต์ในเครื่องเข้ากับ Remote Repository
+
+git remote set-url origin <URL> : เปลี่ยน URL ของ Remote Repository
+
+git push origin <branch> : ดัน (Push) โค้ดที่ Commit แล้วขึ้นไปยัง Remote
+
+git push -u origin <branch> : Push โค้ดพร้อมตั้งค่า Branch หลักสำหรับใช้คำสั่ง git push สั้นๆ ในครั้งถัดไป
+
+git pull : ดึงและดึงการอัปเดตล่าสุดจาก Remote มาประสาน (Merge) เข้ากับโค้ดในเครื่อง
+
+
+คำสั่งจัดการ Branch
+
+git branch : ตรวจสอบรายการ Branch ทั้งหมดในเครื่อง
+
+git branch <ชื่อ_branch> : สร้าง Branch ใหม่
+
+git checkout <ชื่อ_branch> หรือ git switch <ชื่อ_branch> : ย้ายไปทำงานใน Branch ที่เลือก
+
+git checkout -b <ชื่อ_branch> : สร้าง Branch ใหม่พร้อมย้ายเข้าไปทำงานทันที
+
+git merge <ชื่อ_branch> : นำโค้ดจาก Branch อื่นมารวมเข้ากับ Branch ปัจจุบัน
+
+
+คำสั่งยกเลิกและย้อนกลับ (Undo Changes)
+
+git restore <file> : เลิกการแก้ไขไฟล์กลับไปเป็นเวอร์ชันล่าสุดที่เคย Commit ไว้
+
+git restore --staged <file> : เอาไฟล์ออกจาก Staging Area (ย้อนกลับผลของ git add)
+
+git reset --soft HEAD~1 : ยกเลิก Commit ล่าสุด โดยที่โค้ดยังคงอยู่ใน Staging Area
+
+git reset --hard HEAD~1 : ลบ Commit ล่าสุดและย้อนโค้ดกลับไปก่อนหน้า (ข้อความและโค้ดใหม่จะหายไปทั้งหมด)

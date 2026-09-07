@@ -1,0 +1,57 @@
+3221 frontend return index.html
+3222 ทำงานผ่าน REST API
+
+app = all framework 
+
+curl -v http://54.224.194.31:3221
+
+curl -v http://54.224.194.31:3221/style.css
+
+curl -v http://54.224.194.31:3221/xxx
+
+
+http://54.224.194.31:3222/items
+
+postman.com
+Postman คือเครื่องมือเอาไว้ยิง request ไปหา API
+
+GET ใช้ขอข้อมูลจาก server ส่วน POST ใช้ส่งข้อมูลไปให้ server เพื่อสร้าง resource/item ใหม่
+
+part 1.7. เพราะมีโค้ด 
+	1. router.delete("/:id", itemController.deleteItem);
+	2. app.use("/items", ItemRoute);
+ดังนั้นถ้าจะลบ id 1 ต้องยิงแบบนี้:
+DELETE http://54.224.194.31:3222/items/1
+
+
+ไฟล์ ItemRoute.js
+หน้าที่คือบอกว่า
+ถ้า GET → เรียก function ไหน
+ถ้า POST → เรียก function ไหน
+ถ้า DELETE → เรียก function ไหน
+
+{
+  "item": "water",
+  "name": "Kirati Pothidang",
+  "price": 10
+}
+
+{
+  "item": "rice",
+  "name": "Phuwit Wanichanai",
+  "price": 40
+}
+
+{
+  "item": "orange",
+  "name": "Kantavee Thipsoonthornsak",
+  "price": 50
+}
+
+
+zip -r submission.zip . -x "*/node_modules/*"
+
+git add .
+git status
+git commit -m "part3 delete button"
+git push
