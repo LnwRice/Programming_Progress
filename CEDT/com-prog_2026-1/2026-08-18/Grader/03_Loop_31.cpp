@@ -2,10 +2,17 @@
 #include <cmath>
 using namespace std;
 
+long long p[24];
+
 int main() {
 
     long long m, n;
     cin >> m >> n;
+
+    p[0] = 1;
+    for(int i = 1; i <= 20; i++) {
+        p[i] = p[i-1] * 10;
+    }
 
     //cout << m << "\n";
 
@@ -25,16 +32,18 @@ int main() {
 
     long long sum_n = 1, sum_m = 1;
     for(int i = 1; i < len_m; i++) {
-        sum_m += (pow(10, i) - pow(10, i-1)) * i;
+        //sum_m += (pow(10, i) - pow(10, i-1)) * i;
+        sum_m += (p[i] - p[i-1]) * i;
     }
-    sum_m += ((m - pow(10, len_m - 1)) + 1) * len_m;
+    //sum_m += ((m - pow(10, len_m - 1)) + 1) * len_m;
+    sum_m += ((m - p[len_m - 1]) + 1) * len_m;
 
     for(int i = 1; i < len_n; i++) {
-        sum_n += (pow(10, i) - pow(10, i-1)) * i;
+        sum_n += (p[i] - p[i-1]) * i;
     }
-    sum_n += ((n - pow(10, len_n - 1)) + 1) * len_n;
+    sum_n += ((n - p[len_n - 1]) + 1) * len_n;
 
-    cout << sum_m << " " << sum_n << "\n";
+    //cout << sum_m << " " << sum_n << "\n";
 
     cout << (sum_n - sum_m) + len_m;
 
