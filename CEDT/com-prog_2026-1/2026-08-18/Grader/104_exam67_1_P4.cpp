@@ -32,7 +32,7 @@ int main() {
                 }
             }
             sum += arr[j];
-            //if(i == 6) cout << sum << "\n";
+            //if(i == 1) cout << sum << " " << c << "\n";
             if(M_count < arr[j]) M_count = arr[j];
 
             prev = j;
@@ -44,34 +44,6 @@ int main() {
         if(sum > M) {
             M = sum;
             //cout << i << "\n";
-        }
-    }
-
-    for(i = n - 1; i > 0; i--) {
-        j = i;
-        sum = 0;
-        c = 1;
-        M_count = -1;
-        while(1) {
-            if(j != i && arr[j] < M_count) {
-                if(c) {
-                    c = 0;
-                    sum -= arr[j];
-                }
-                else {
-                    break;
-                }
-            }
-            sum += arr[j];
-            if(M_count < arr[j]) M_count = arr[j];
-
-            j--;
-            if(j < 0) j = (j + n) % n;
-            if(j == i) break;
-        }
-
-        if(sum > M) {
-            M = sum;
         }
     }
 

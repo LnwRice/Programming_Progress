@@ -7,13 +7,19 @@ int main() {
     long long m, n;
     cin >> m >> n;
 
+    //cout << m << "\n";
+
     int len_m = 0, len_n = 0;
 
     if(m == 0) len_m = 1;
     if(n == 0) len_n = 1;
 
-    for(int i = m; i > 0; i /= 10, len_m++);
-    for(int i = n; i > 0; i /= 10, len_n++);
+    //cout << (long long)pow(10, 18) << " " << (long long)pow(10, 19);
+
+    for(long long i = m; i > 0; i /= 10, len_m++) {
+        // cout << i << "\n";
+    }
+    for(long long i = n; i > 0; i /= 10, len_n++);
 
     //cout << len_m << " " << len_n << "\n";
 
@@ -35,6 +41,8 @@ int main() {
     return 0;
 }
 //13:31:00 - 14:00:00
+
+// น่าจะเพราะ pow return double มันเลยคลาดเคลื่อนนิดหน่อยตรงทศนิยมตัวท้ายๆ
 
 /*/*
     long long ans = (pow(10, len_m + 1) - m) * (len_m);
