@@ -1,0 +1,37 @@
+เลือกว่าจะใช้ HTTP Method อะไรสำหรับ Filter
+GET       อ่านข้อมูล
+POST      ส่ง/สร้างข้อมูล
+PUT/PATCH แก้ข้อมูล
+DELETE    ลบข้อมูล
+
+Filter เป็นการ อ่านข้อมูลโดยมีเงื่อนไข ดังนั้นในแนว REST ทั่วไป GET น่าจะดีสุด
+
+
+HTTP Method เกี่ยวอะไรกับ Filter?
+GET /items/filter?name=Alice&minPrice=20&maxPrice=100
+
+
+Create a new route using that http method for filter function.
+Ex: router.get("/filter", filterItem);
+
+
+JavaScript
+{
+    price: {
+        $gte: 100,
+        $lte: 500
+    }
+}
+
+
+git add .
+git status
+
+git commit -m "download zip part 2"
+git push
+
+MONGO_URL=mongodb://rice:Cj8WCVxNo0AB4UNu@ac-fppjx72-shard-00-00.zh44qdb.mongodb.net:27017,ac-fppjx72-shard-00-01.zh44qdb.mongodb.net:27017,ac-fppjx72-shard-00-02.zh44qdb.mongodb.net:27017/?ssl=true&replicaSet=atlas-nzaur8-shard-0&authSource=admin&appName=Activity-9
+
+
+git commit -m "part 3 and outstanding"
+git push

@@ -1,0 +1,110 @@
+Your current IP address (27.130.3.102) has been added for local connectivity. Only an IP address you add to your Access List will be able to connect you to your project's clusters. Add more later in Network Access.
+https://cloud.mongodb.com/v2/6aa0ad1e9e30cf5e93211ccc#/security/network/accessList
+
+Add more user
+https://cloud.mongodb.com/v2/6aa0ad1e9e30cf5e93211ccc#/security/database/users
+
+iamtonkao_db_user
+YWmGRDIPVVUzBzwO
+
+rice
+Cj8WCVxNo0AB4UNu
+
+
+
+How to connect
+- Install your driver
+    Run the following on the command line:
+npm install mongodb
+
+- Add your connection string into your application code
+    Use this connection string in your application:
+mongodb+srv://iamtonkao_db_user:<db_password>@activity-9.zh44qdb.mongodb.net/?appName=Activity-9
+
+mongodb://rice:Cj8WCVxNo0AB4UNu@ac-fppjx72-shard-00-00.zh44qdb.mongodb.net:27017,ac-fppjx72-shard-00-01.zh44qdb.mongodb.net:27017,ac-fppjx72-shard-00-02.zh44qdb.mongodb.net:27017/?ssl=true&replicaSet=atlas-nzaur8-shard-0&authSource=admin&appName=Activity-9
+
+Replace <db_password> with the password for the iamtonkao_db_user database user. Ensure any option params are URL encoded.
+https://dochub.mongodb.org/core/atlas-url-encoding
+
+
+
+MongoDB Compass คือ GUI สำหรับเปิดดู MongoDB โดยไม่ต้องใช้ command line และสามารถดู database, collection และ document ได้
+Download:
+https://www.mongodb.com/try/download/compass
+
+
+
+ssh -i path/to/identityFile ubuntu@98.87.158.177
+
+sudo apt update -y && sudo apt upgrade -y
+
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash
+
+nvm install lts/hydrogen
+
+backend
+npm install
+
+.env
+
+frontend npm install
+
+
+
+ถ้าเราแค่เอา index.html style.css script.js วางไว้ใน EC2 เฉยๆ คนบน Internet ยังไม่สามารถเปิดมันได้
+จึงต้องมี Web Server ส่งไฟล์ให้ Browser
+มี web server ได้หลายแบบ เช่น Apache, NGINX, Express
+ซึ่ง Activity นี้ใช้ Express
+
+
+
+Backend URL: http://<EC2 PUBLIC IPv4>:3222
+http://98.87.158.177:3222
+
+
+
+Cluster
+└── Database
+    └── Collection
+        └── Document
+
+ตัวอย่าง Activity นี้:
+Cluster0
+└── test
+    └── items
+        ├── Document 1
+        ├── Document 2
+        └── Document 3
+
+
+test เป็น default database ถ้าไม่ได้ระบุชื่อ database
+
+Document เป็นข้อมูลหนึ่งก้อนใน MongoDB แต่ละ document จะมี _id ที่ไม่ซ้ำกัน
+
+
+Prettier - Code formatter ใช้สำหรับจัดรูปแบบโค้ด
+Shift + Alt + F เพื่อจัดโค้ดทั้งไฟล์อัตโนมัติ
+
+
+
+Item.findByIdAndDelete(req.params.id) จะคืนค่าประมาณนี้:
+    ถ้าเจอ item และลบได้ → คืน object ของ item ที่ถูกลบ
+    ถ้าไม่เจอ → คืน null
+
+
+
+git add .
+git status
+git commit -m "test backend delete item"
+git push
+
+
+
+itemController.js (delete item)
+
+
+table.js (frontend edit button)
+
+
+git commit -m "test frontend edit item"
+git push

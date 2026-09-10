@@ -1,0 +1,30 @@
+Public IPv4 address
+34.230.69.24
+
+tmux new
+npm start
+
+แก้ config backend url
+
+http://34.230.69.24:3221
+http://34.230.69.24:3222/items
+
+tmux attach-session -t <SESSION_ID>
+
+
+Mongoose เป็นตัวกลางที่ช่วยให้โค้ด JavaScript คุยกับ MongoDB ง่ายขึ้น
+คล้าย ๆ library ที่เรา include เข้ามาเพื่อไม่ต้องเขียนระบบติดต่อ database เองตั้งแต่ระดับล่าง
+
+Mongoose ถูก initialize ไว้ใน backend/src/models/itemModel.js
+และ Backend ใช้ Mongoose functions ใน backend/src/controllers/itemController.js
+
+Model ใช้กำหนดว่า Item หนึ่งตัวหน้าตาแบบไหน
+
+Controller คือโค้ดที่จัดการตอน Backend ได้ Request
+
+
+git add .
+git status
+
+git commit -m "part 2"
+git push

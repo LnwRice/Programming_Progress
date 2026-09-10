@@ -1,0 +1,33 @@
+Public IPv4 address
+34.230.69.24
+
+
+Query แปลตรง ๆ ว่า การสั่งค้นหาข้อมูลตามเงื่อนไข
+
+{ age: { $gt: 40 } }
+
+$gt    >
+$gte   >=
+$lt    <
+$lte   <=
+$ne    !=
+
+
+sort
+{ age: -1 }
+
+1   = ascending  = น้อย → มาก
+-1  = descending = มาก → น้อย
+
+
+you can enter a limit to limit the number of documents returned
+Ex: Limit = 3
+
+You can use “or” logic in the query.
+{
+    $or: [
+        { department: "Sales" },
+        { department: "HR" }
+    ]
+}
+มี [ ] เพราะ $or ต้องรับ รายการของเงื่อนไข
