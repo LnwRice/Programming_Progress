@@ -40,13 +40,13 @@ int main() {
     }
 
     best = arr;
-    for(i = 0; i < len; i++) {
+    for(i = 2; i < n; i++) {
         vector<int> used(15012, 0), tmp;
         l = 0;
         c = 1;
         //cout << n << '\n';
         check = 0;
-        for(j = 0; l < n; j += prime[i]) {
+        for(j = 0; l < n; j += i) {
             //cout << prime[i] << '\n';
             j %= n;
             if(used[j]) {
@@ -56,19 +56,47 @@ int main() {
             used[j] = 1;
             tmp.push_back(arr[j]);
             l++;
-            if(!check && tmp[l-1] < arr[l-1]) {
+            /*/*
+            // ต้องดูว่าตัวแรกที่ไม่เท่า มากกว่าหรือน้อยกว่า
+            if(tmp[l-1] < best[l-1]) break;
+            /**/
+            /*/*/
+            if(!check && tmp[l-1] < best[l-1]) {
                 c = -1;
                 break;
             }
-            if(!check && tmp[l-1] > arr[l-1]) {
+            if(!check && tmp[l-1] > best[l-1]) {
                 check = 1;
             }
+            /**/
         }
-        cout << check << " ";
+        /*/*/
+        //cout << tmp.size() << " " << n << "\n";
+        if(tmp.size() < n || c != 1 || !check) continue;
+        // if(tmp.size() < n) continue;
+        for(k = 0; k < n; k++) {
+            if(tmp[k] > best[k]) {
+                d = i;
+                best = tmp;
+                /*/*
+                cout << tmp[k] << " " 
+                for(auto r : best) {
+                    cout << r << " ";
+                }
+                cout << "\n";
+                /**/
+                break;
+            }
+            else if(tmp[k] < best[k]) break;
+        }
+        /**/
+        /*/*
+        //cout << check << " ";
         if(c == 1 && check && best != tmp) {
             best = tmp;
             d = prime[i];
         }
+        /**/
     }
 
     cout << d << '\n';
