@@ -1,0 +1,80 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+vector<int> prime, best;
+vector<int> arr;
+int len = 1;
+
+void find_prime(int n) {
+    prime.push_back(2);
+    int i, j, k, c;
+    for(i = 3; i <= n; i++) {
+        c = 1;
+        for(j = 0; j < len; j++) {
+            if(prime[j] * prime[j] > i) {
+                break;
+            }
+            if(i % prime[j] == 0) {
+                c = 0;
+                break;
+            }
+        }
+        if(c) {
+            prime.push_back(i);
+            len++;
+        }
+    }
+}
+
+int main() {
+
+    int i, j, k, n, x, l, c, d = 1, check;
+
+    cin >> n;
+    find_prime(n);
+
+    for(i = 0; i < n; i++) {
+        cin >> x;
+        arr.push_back(x);
+    }
+
+    best = arr;
+    for(i = 0; i < len; i++) {
+        vector<int> used(15012, 0), tmp;
+        l = 0;
+        c = 1;
+        //cout << n << '\n';
+        check = 0;
+        for(j = 0; l < n; j += prime[i]) {
+            //cout << prime[i] << '\n';
+            j %= n;
+            if(used[j]) {
+                c = 0;
+                break;
+            }
+            used[j] = 1;
+            tmp.push_back(arr[j]);
+            l++;
+            if(!check && tmp[l-1] < arr[l-1]) {
+                c = -1;
+                break;
+            }
+            if(!check && tmp[l-1] > arr[l-1]) {
+                check = 1;
+            }
+        }
+        cout << check << " ";
+        if(c == 1 && check && best != tmp) {
+            best = tmp;
+            d = prime[i];
+        }
+    }
+
+    cout << d << '\n';
+    for(i = 0; i < n; i++) {
+        cout << best[i] << " ";
+    }
+
+    return 0;
+}

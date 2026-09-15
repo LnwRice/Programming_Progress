@@ -2,7 +2,7 @@
 using namespace std;
 
 int arr[1224], m = 2000123123, m_ind = -1;
-int tmp[1224];
+int tmp[1224], ind[1224];
 
 int main() {
     ios::sync_with_stdio(false);
@@ -20,22 +20,24 @@ int main() {
         }
     }
 
-    int prev = -1, sum = 0;
-    for(i = m_ind, j = 0; j < n; i++, j++) {
+    int prev = -1;
+    ind[0] = m_ind;
+    for(i = m_ind, j = 0, k = 0; j < n; i++, j++) {
         i %= n;
         if(arr[i] < prev) {
-            sum = 0;
+            k++;
+            ind[k] = i;
         }
-        sum += arr[i];
-        tmp[i] = sum;
+        tmp[k] += arr[i];
 
         prev = arr[i];
     }
 
     int M = tmp[0];
     for(i = 1; i < k; i++) {
-        if(M < tmp[i-1] + tmp[i]) {
-            M = tmp[i-1] + tmp[i];
+        int a = tmp[i-1] + tmp[i] - arr[ind[i]];
+        if(M < a) {
+            M = a;
         }
     }
 
