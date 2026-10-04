@@ -2,6 +2,10 @@
 ffmpeg -f gdigrab -r 2 -probesize 40M -threads 1 -i desktop -vcodec libx264 -b:v 256k "C:\Users\iamto\Desktop\6933143621_quiz1_0.mp4"
 
 
+---
+ffmpeg -f gdigrab -r 2 -probesize 40M -threads 1 -i desktop -vcodec libx264 -b:v 256k "C:\Users\iamto\Desktop\Programming Proguess\CEDT\digital-computer-logic\Exam1_2026-10-04\6933143621_quiz1_0.mp4"
+---
+
 รูปแบบของชื่อไฟล์ <student_id>_midterm_<video_number>.mp4
 เช่นถ้ามีสองไฟล์ให้ตั้งชื่อไฟล์ว่า
 6232030521_midterm_0.mp4 และ 6232030521_midterm_1.mp4
