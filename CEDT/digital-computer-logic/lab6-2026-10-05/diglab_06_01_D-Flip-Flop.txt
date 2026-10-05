@@ -1,0 +1,11 @@
+D-Flip-Flop
+ใช้ next state
+
+ดู state, next state แล้วเอาไปเข้า espresso
+
+D_C = A
+D_B = \B + \A\C
+D_A = B\C
+
+เพราะสำหรับ D Flip-Flop:
+D_C = C^+, D_B = B^+, D_A = A^+
