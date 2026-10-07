@@ -1,4 +1,17 @@
 D-Flip-Flop
+Flip-Flop ใช้สำหรับ จำค่า 1 บิต
+ไม่งั้นพอ input logic เปลี่ยน output ก็เปลี่ยนตามทันที
+
+Logic Circuit
+   ↓
+คำนวณ "ค่าถัดไป"
+   ↓
+D Flip-Flop
+   ↓
+จำ "ค่าปัจจุบัน"
+   ↓
+วนกลับเข้า Logic Circuit
+
 ใช้ next state
 
 ดู state, next state แล้วเอาไปเข้า espresso
@@ -9,3 +22,6 @@ D_A = B\C
 
 เพราะสำหรับ D Flip-Flop:
 D_C = C^+, D_B = B^+, D_A = A^+
+
+Mealy: Output=f(State,Input)
+Moore: Output=f(State)
