@@ -1,0 +1,46 @@
+B. Debug Panel
+ส่วนนี้ทำเพื่อให้ดูง่าย
+- Hex display ของ PC
+- Hex display ของ IR
+- Hex display ของ accA, accB, regC, regD, SP
+- LED แสดง eq, gr, ls
+- LED แสดง valid, done
+- แสดง state
+- อาจมี label ว่า ตอนนี้อยู่ FETCH / EXECUTE / HALT
+
+
+ซ้าย: CPU
+ใส่เฉพาะค่าที่เปลี่ยนบ่อยและอยากดูตลอด
+แนะนำให้มี:
+- PC
+- IR
+- state
+- accA
+- accB
+- regC
+- regD
+- SP
+- flags
+- valid
+- done
+กลาง: Memory
+วาง:
+- pRAM
+- rRAM
+ถ้ามีที่ อาจติด label ข้าง ๆ ว่า
+- Program Memory
+- Result / Stack Memory
+ขวา: Inspector
+ไว้ดูสัญญาณเฉพาะจุด เช่น
+- current opcode
+- operand
+- next state
+- RAM address
+- RAM write enable
+- PC source select
+- ALU op
+ตรงนี้มีประโยชน์มากเวลาหาบั๊ก
+
+
+Mini CPU NOP & STOP
+https://chatgpt.com/s/t_6aca219dc264819184917a47233768c2
