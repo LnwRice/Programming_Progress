@@ -42,5 +42,24 @@ B. Debug Panel
 ตรงนี้มีประโยชน์มากเวลาหาบั๊ก
 
 
-Mini CPU NOP & STOP
+Mini CPU Step 1: NOP & STOP
 https://chatgpt.com/s/t_6aca219dc264819184917a47233768c2
+
+
+Step 2: ADD
+https://chatgpt.com/s/t_6aca36207bdc8191ab93df5591a92f63
+
+
+accA data select รวมเป็นกลุ่มตามแหล่งข้อมูลก่อน
+
+fromALU = isADD || isSUB || isMUL ||
+          isDIV || isMOD ||
+          isAND || isOR || isXOR || isNOT ||
+          isSHL || isSHR || isROL || isROR;
+
+fromRAM = isLoadRAM || isLoadIndirect || isPOP;
+fromB = isMovBtoA;
+fromPRAM = isLoadPRAM;
+fromC = isMovCtoA;
+fromD = isMovDtoA;
+fromSP = isMovSPtoA;

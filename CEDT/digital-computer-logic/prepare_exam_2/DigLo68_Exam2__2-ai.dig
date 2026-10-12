@@ -1,0 +1,2689 @@
+<?xml version="1.0" encoding="utf-8"?>
+<circuit>
+  <version>2</version>
+  <attributes/>
+  <visualElements>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>M</string>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>8</int>
+        </entry>
+      </elementAttributes>
+      <pos x="100" y="0"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>M</string>
+        </entry>
+      </elementAttributes>
+      <pos x="120" y="0"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>N</string>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>8</int>
+        </entry>
+      </elementAttributes>
+      <pos x="100" y="40"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>N</string>
+        </entry>
+      </elementAttributes>
+      <pos x="120" y="40"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>start</string>
+        </entry>
+      </elementAttributes>
+      <pos x="100" y="80"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>start</string>
+        </entry>
+      </elementAttributes>
+      <pos x="120" y="80"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>reset</string>
+        </entry>
+      </elementAttributes>
+      <pos x="100" y="120"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>reset</string>
+        </entry>
+      </elementAttributes>
+      <pos x="120" y="120"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Clock</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>clock</string>
+        </entry>
+      </elementAttributes>
+      <pos x="100" y="160"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>clk</string>
+        </entry>
+      </elementAttributes>
+      <pos x="120" y="160"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>Z</string>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>16</int>
+        </entry>
+      </elementAttributes>
+      <pos x="1400" y="0"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Z</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1380" y="0"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>busy</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1400" y="60"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>RUN</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1380" y="60"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Add</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Bits</string>
+          <int>8</int>
+        </entry>
+      </elementAttributes>
+      <pos x="400" y="-60"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>I</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="-60"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Value</string>
+          <long>1</long>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>8</int>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="-40"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Value</string>
+          <long>0</long>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>1</int>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="-20"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Iplus1</string>
+        </entry>
+      </elementAttributes>
+      <pos x="480" y="-60"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Multiplexer</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Bits</string>
+          <int>8</int>
+        </entry>
+      </elementAttributes>
+      <pos x="400" y="80"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Iplus1</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="80"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>M</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="120"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="3"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>loadI</string>
+        </entry>
+      </elementAttributes>
+      <pos x="420" y="140"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Inext</string>
+        </entry>
+      </elementAttributes>
+      <pos x="460" y="100"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Register</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>I</string>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>8</int>
+        </entry>
+      </elementAttributes>
+      <pos x="400" y="240"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Inext</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="240"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>clk</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>runCore</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="280"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>I</string>
+        </entry>
+      </elementAttributes>
+      <pos x="480" y="260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Comparator</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Bits</string>
+          <int>8</int>
+        </entry>
+      </elementAttributes>
+      <pos x="400" y="340"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>I</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="340"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>N</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="360"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>gt</string>
+        </entry>
+      </elementAttributes>
+      <pos x="480" y="340"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>eq</string>
+        </entry>
+      </elementAttributes>
+      <pos x="480" y="360"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>lt</string>
+        </entry>
+      </elementAttributes>
+      <pos x="480" y="380"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Splitter</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Input Splitting</string>
+          <string>8</string>
+        </entry>
+        <entry>
+          <string>Output Splitting</string>
+          <string>1,7</string>
+        </entry>
+      </elementAttributes>
+      <pos x="400" y="440"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>I</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="440"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>I0</string>
+        </entry>
+      </elementAttributes>
+      <pos x="440" y="440"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Splitter</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Input Splitting</string>
+          <string>8,8</string>
+        </entry>
+        <entry>
+          <string>Output Splitting</string>
+          <string>16</string>
+        </entry>
+      </elementAttributes>
+      <pos x="400" y="520"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>I</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="520"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Value</string>
+          <long>0</long>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>8</int>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="540"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>I16</string>
+        </entry>
+      </elementAttributes>
+      <pos x="440" y="520"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Add</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Bits</string>
+          <int>16</int>
+        </entry>
+      </elementAttributes>
+      <pos x="400" y="600"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Z</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="600"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>I16</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="620"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Value</string>
+          <long>0</long>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>1</int>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="640"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Zsum</string>
+        </entry>
+      </elementAttributes>
+      <pos x="480" y="600"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Multiplexer</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Bits</string>
+          <int>16</int>
+        </entry>
+      </elementAttributes>
+      <pos x="400" y="700"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Zsum</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="700"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Value</string>
+          <long>0</long>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>16</int>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="740"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="3"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>clrZ</string>
+        </entry>
+      </elementAttributes>
+      <pos x="420" y="760"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Znext</string>
+        </entry>
+      </elementAttributes>
+      <pos x="460" y="720"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Register</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>Z</string>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>16</int>
+        </entry>
+      </elementAttributes>
+      <pos x="400" y="820"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Znext</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="820"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>clk</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="840"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Zen</string>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="860"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Z</string>
+        </entry>
+      </elementAttributes>
+      <pos x="480" y="840"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Register</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>RUN</string>
+        </entry>
+      </elementAttributes>
+      <pos x="800" y="-40"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>runNext</string>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="-40"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>clk</string>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="-20"/>
+    </visualElement>
+    <visualElement>
+      <elementName>VDD</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="1"/>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="0"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>RUN</string>
+        </entry>
+      </elementAttributes>
+      <pos x="880" y="-20"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Register</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>DONE</string>
+        </entry>
+      </elementAttributes>
+      <pos x="800" y="100"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>doneNext</string>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="100"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>clk</string>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="120"/>
+    </visualElement>
+    <visualElement>
+      <elementName>VDD</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="140"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>DONE</string>
+        </entry>
+      </elementAttributes>
+      <pos x="880" y="120"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="800" y="220"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>reset</string>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="220"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>nReset</string>
+        </entry>
+      </elementAttributes>
+      <pos x="860" y="220"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="800" y="260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>RUN</string>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>nRun</string>
+        </entry>
+      </elementAttributes>
+      <pos x="860" y="260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="800" y="300"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>DONE</string>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="300"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>nDone</string>
+        </entry>
+      </elementAttributes>
+      <pos x="860" y="300"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="800" y="340"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>lt</string>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="340"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>nLt</string>
+        </entry>
+      </elementAttributes>
+      <pos x="860" y="340"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="800" y="380"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>gt</string>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="380"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>nGt</string>
+        </entry>
+      </elementAttributes>
+      <pos x="860" y="380"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="800" y="420"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>I0</string>
+        </entry>
+      </elementAttributes>
+      <pos x="780" y="420"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>isEven</string>
+        </entry>
+      </elementAttributes>
+      <pos x="860" y="420"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="0"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>nRun</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="0"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>nDone</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="40"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>idle</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="20"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="80"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>idle</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="80"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>start</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="120"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>loadI</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="100"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="160"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>RUN</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="160"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>lt</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="200"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>cont</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="180"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Or</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="240"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>loadI</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="240"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>cont</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="280"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>runCore</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="320"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>runCore</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="320"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>nReset</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="360"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>runNext</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="340"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="400"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>RUN</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="400"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>nLt</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="440"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>fin</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="420"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Or</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="480"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>DONE</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="480"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>fin</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="520"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>doneCore</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="500"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="560"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>doneCore</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="560"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>nReset</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="600"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>doneNext</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="580"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="640"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>RUN</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="640"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>nGt</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="680"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>t1</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="660"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="720"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>t1</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="720"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>isEven</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="760"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>addZ</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="740"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Or</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="800"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>reset</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="800"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>loadI</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="840"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>clrZ</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="820"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Or</elementName>
+      <elementAttributes/>
+      <pos x="1100" y="880"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>addZ</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="880"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>clrZ</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1080" y="920"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="0"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>Zen</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1180" y="900"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Testcase</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>Exam2_2</string>
+        </entry>
+        <entry>
+          <string>Testdata</string>
+          <testData>
+            <dataString>M N start reset clock Z busy
+1 10 0 1 0 x x
+1 10 0 1 1 x 0
+1 10 1 0 0 x x
+1 10 1 0 1 x 1
+1 10 0 0 0 x x
+1 10 0 0 1 x x
+1 10 0 0 0 x x
+1 10 0 0 1 x x
+1 10 0 0 0 x x
+1 10 0 0 1 x x
+1 10 0 0 0 x x
+1 10 0 0 1 x x
+1 10 0 0 0 x x
+1 10 0 0 1 x x
+1 10 0 0 0 x x
+1 10 0 0 1 x x
+1 10 0 0 0 x x
+1 10 0 0 1 x x
+1 10 0 0 0 x x
+1 10 0 0 1 x x
+1 10 0 0 0 x x
+1 10 0 0 1 x x
+1 10 0 0 0 x x
+1 10 0 0 1 x x
+1 10 0 0 0 x x
+1 10 0 0 1 x x
+1 10 0 0 0 30 0
+1 10 0 0 1 30 0
+1 10 0 0 0 30 0
+20 25 0 1 0 x x
+20 25 0 1 1 x 0
+20 25 1 0 0 x x
+20 25 1 0 1 x 1
+20 25 0 0 0 x x
+20 25 0 0 1 x x
+20 25 0 0 0 x x
+20 25 0 0 1 x x
+20 25 0 0 0 x x
+20 25 0 0 1 x x
+20 25 0 0 0 x x
+20 25 0 0 1 x x
+20 25 0 0 0 x x
+20 25 0 0 1 x x
+20 25 0 0 0 x x
+20 25 0 0 1 x x
+20 25 0 0 0 x x
+20 25 0 0 1 x x
+20 25 0 0 0 66 0
+20 25 0 0 1 66 0
+20 25 0 0 0 66 0
+30 29 0 1 0 x x
+30 29 0 1 1 x 0
+30 29 1 0 0 x x
+30 29 1 0 1 x 1
+30 29 0 0 0 x x
+30 29 0 0 1 x x
+30 29 0 0 0 x x
+30 29 0 0 1 x x
+30 29 0 0 0 x x
+30 29 0 0 1 x x
+30 29 0 0 0 0 0
+30 29 0 0 1 0 0
+30 29 0 0 0 0 0
+4 4 0 1 0 x x
+4 4 0 1 1 x 0
+4 4 1 0 0 x x
+4 4 1 0 1 x 1
+4 4 0 0 0 x x
+4 4 0 0 1 x x
+4 4 0 0 0 x x
+4 4 0 0 1 x x
+4 4 0 0 0 4 0
+4 4 0 0 1 4 0
+4 4 0 0 0 4 0
+250 255 0 1 0 x x
+250 255 0 1 1 x 0
+250 255 1 0 0 x x
+250 255 1 0 1 x 1
+250 255 0 0 0 x x
+250 255 0 0 1 x x
+250 255 0 0 0 x x
+250 255 0 0 1 x x
+250 255 0 0 0 x x
+250 255 0 0 1 x x
+250 255 0 0 0 x x
+250 255 0 0 1 x x
+250 255 0 0 0 x x
+250 255 0 0 1 x x
+250 255 0 0 0 x x
+250 255 0 0 1 x x
+250 255 0 0 0 x x
+250 255 0 0 1 x x
+250 255 0 0 0 756 0
+250 255 0 0 1 756 0
+250 255 0 0 0 756 0
+0 255 0 1 0 x x
+0 255 0 1 1 x 0
+0 255 1 0 0 x x
+0 255 1 0 1 x 1
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 x x
+0 255 0 0 1 x x
+0 255 0 0 0 16256 0
+0 255 0 0 1 16256 0
+0 255 0 0 0 16256 0
+7 7 0 1 0 x x
+7 7 0 1 1 x 0
+7 7 1 0 0 x x
+7 7 1 0 1 x 1
+7 7 0 0 0 x x
+7 7 0 0 1 x x
+7 7 0 0 0 x x
+7 7 0 0 1 x x
+7 7 0 0 0 0 0
+7 7 0 0 1 0 0
+7 7 0 0 0 0 0</dataString>
+          </testData>
+        </entry>
+      </elementAttributes>
+      <pos x="100" y="260"/>
+    </visualElement>
+  </visualElements>
+  <wires>
+    <wire>
+      <p1 x="100" y="0"/>
+      <p2 x="120" y="0"/>
+    </wire>
+    <wire>
+      <p1 x="1380" y="0"/>
+      <p2 x="1400" y="0"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="0"/>
+      <p2 x="1100" y="0"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="0"/>
+      <p2 x="800" y="0"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="640"/>
+      <p2 x="400" y="640"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="640"/>
+      <p2 x="1100" y="640"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="320"/>
+      <p2 x="1100" y="320"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="260"/>
+      <p2 x="400" y="260"/>
+    </wire>
+    <wire>
+      <p1 x="460" y="260"/>
+      <p2 x="480" y="260"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="260"/>
+      <p2 x="800" y="260"/>
+    </wire>
+    <wire>
+      <p1 x="840" y="260"/>
+      <p2 x="860" y="260"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="260"/>
+      <p2 x="1180" y="260"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="580"/>
+      <p2 x="1180" y="580"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="900"/>
+      <p2 x="1180" y="900"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="520"/>
+      <p2 x="400" y="520"/>
+    </wire>
+    <wire>
+      <p1 x="420" y="520"/>
+      <p2 x="440" y="520"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="520"/>
+      <p2 x="1100" y="520"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="840"/>
+      <p2 x="400" y="840"/>
+    </wire>
+    <wire>
+      <p1 x="460" y="840"/>
+      <p2 x="480" y="840"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="840"/>
+      <p2 x="1100" y="840"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="200"/>
+      <p2 x="1100" y="200"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="140"/>
+      <p2 x="800" y="140"/>
+    </wire>
+    <wire>
+      <p1 x="100" y="80"/>
+      <p2 x="120" y="80"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="80"/>
+      <p2 x="1100" y="80"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="80"/>
+      <p2 x="400" y="80"/>
+    </wire>
+    <wire>
+      <p1 x="440" y="720"/>
+      <p2 x="460" y="720"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="720"/>
+      <p2 x="1100" y="720"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="400"/>
+      <p2 x="1100" y="400"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="-20"/>
+      <p2 x="400" y="-20"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="-20"/>
+      <p2 x="800" y="-20"/>
+    </wire>
+    <wire>
+      <p1 x="860" y="-20"/>
+      <p2 x="880" y="-20"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="20"/>
+      <p2 x="1180" y="20"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="340"/>
+      <p2 x="400" y="340"/>
+    </wire>
+    <wire>
+      <p1 x="460" y="340"/>
+      <p2 x="480" y="340"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="340"/>
+      <p2 x="800" y="340"/>
+    </wire>
+    <wire>
+      <p1 x="840" y="340"/>
+      <p2 x="860" y="340"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="340"/>
+      <p2 x="1180" y="340"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="660"/>
+      <p2 x="1180" y="660"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="280"/>
+      <p2 x="400" y="280"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="280"/>
+      <p2 x="1100" y="280"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="600"/>
+      <p2 x="400" y="600"/>
+    </wire>
+    <wire>
+      <p1 x="460" y="600"/>
+      <p2 x="480" y="600"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="600"/>
+      <p2 x="1100" y="600"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="920"/>
+      <p2 x="1100" y="920"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="540"/>
+      <p2 x="400" y="540"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="860"/>
+      <p2 x="400" y="860"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="220"/>
+      <p2 x="800" y="220"/>
+    </wire>
+    <wire>
+      <p1 x="840" y="220"/>
+      <p2 x="860" y="220"/>
+    </wire>
+    <wire>
+      <p1 x="100" y="160"/>
+      <p2 x="120" y="160"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="160"/>
+      <p2 x="1100" y="160"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="480"/>
+      <p2 x="1100" y="480"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="800"/>
+      <p2 x="1100" y="800"/>
+    </wire>
+    <wire>
+      <p1 x="440" y="100"/>
+      <p2 x="460" y="100"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="100"/>
+      <p2 x="800" y="100"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="100"/>
+      <p2 x="1180" y="100"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="740"/>
+      <p2 x="400" y="740"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="740"/>
+      <p2 x="1180" y="740"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="420"/>
+      <p2 x="800" y="420"/>
+    </wire>
+    <wire>
+      <p1 x="840" y="420"/>
+      <p2 x="860" y="420"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="420"/>
+      <p2 x="1180" y="420"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="-40"/>
+      <p2 x="800" y="-40"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="-40"/>
+      <p2 x="400" y="-40"/>
+    </wire>
+    <wire>
+      <p1 x="100" y="40"/>
+      <p2 x="120" y="40"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="40"/>
+      <p2 x="1100" y="40"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="360"/>
+      <p2 x="400" y="360"/>
+    </wire>
+    <wire>
+      <p1 x="460" y="360"/>
+      <p2 x="480" y="360"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="360"/>
+      <p2 x="1100" y="360"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="680"/>
+      <p2 x="1100" y="680"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="620"/>
+      <p2 x="400" y="620"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="300"/>
+      <p2 x="800" y="300"/>
+    </wire>
+    <wire>
+      <p1 x="840" y="300"/>
+      <p2 x="860" y="300"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="240"/>
+      <p2 x="400" y="240"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="240"/>
+      <p2 x="1100" y="240"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="560"/>
+      <p2 x="1100" y="560"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="880"/>
+      <p2 x="1100" y="880"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="820"/>
+      <p2 x="400" y="820"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="820"/>
+      <p2 x="1180" y="820"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="180"/>
+      <p2 x="1180" y="180"/>
+    </wire>
+    <wire>
+      <p1 x="1160" y="500"/>
+      <p2 x="1180" y="500"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="120"/>
+      <p2 x="400" y="120"/>
+    </wire>
+    <wire>
+      <p1 x="100" y="120"/>
+      <p2 x="120" y="120"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="120"/>
+      <p2 x="800" y="120"/>
+    </wire>
+    <wire>
+      <p1 x="860" y="120"/>
+      <p2 x="880" y="120"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="120"/>
+      <p2 x="1100" y="120"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="440"/>
+      <p2 x="400" y="440"/>
+    </wire>
+    <wire>
+      <p1 x="420" y="440"/>
+      <p2 x="440" y="440"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="440"/>
+      <p2 x="1100" y="440"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="760"/>
+      <p2 x="1100" y="760"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="-60"/>
+      <p2 x="400" y="-60"/>
+    </wire>
+    <wire>
+      <p1 x="460" y="-60"/>
+      <p2 x="480" y="-60"/>
+    </wire>
+    <wire>
+      <p1 x="1380" y="60"/>
+      <p2 x="1400" y="60"/>
+    </wire>
+    <wire>
+      <p1 x="460" y="380"/>
+      <p2 x="480" y="380"/>
+    </wire>
+    <wire>
+      <p1 x="780" y="380"/>
+      <p2 x="800" y="380"/>
+    </wire>
+    <wire>
+      <p1 x="840" y="380"/>
+      <p2 x="860" y="380"/>
+    </wire>
+    <wire>
+      <p1 x="380" y="700"/>
+      <p2 x="400" y="700"/>
+    </wire>
+    <wire>
+      <p1 x="420" y="120"/>
+      <p2 x="420" y="140"/>
+    </wire>
+    <wire>
+      <p1 x="420" y="740"/>
+      <p2 x="420" y="760"/>
+    </wire>
+  </wires>
+  <measurementOrdering/>
+</circuit>

@@ -1,9 +1,9 @@
 ตัวอย่างคำสั่งสำหรับ windows
-ffmpeg -f gdigrab -r 2 -probesize 40M -threads 1 -i desktop -vcodec libx264 -b:v 256k "C:\Users\iamto\Desktop\6933143621_quiz1_0.mp4"
+ffmpeg -f gdigrab -r 2 -probesize 40M -threads 1 -i desktop -vcodec libx264 -b:v 256k "C:\Users\iamto\Desktop\6933143621_Exam2.mp4"
 
 
 ---
-ffmpeg -f gdigrab -r 2 -probesize 40M -threads 1 -i desktop -vcodec libx264 -b:v 256k "C:\Users\iamto\Desktop\Programming Proguess\CEDT\digital-computer-logic\Exam1_2026-10-04\6933143621_quiz1_0.mp4"
+ffmpeg -f gdigrab -r 2 -probesize 40M -threads 1 -i desktop -vcodec libx264 -b:v 256k "C:\Users\iamto\Desktop\Programming Proguess\CEDT\digital-computer-logic\Exam2_2026-10-12\6933143621_Exam2.mp4"
 ---
 
 รูปแบบของชื่อไฟล์ <student_id>_midterm_<video_number>.mp4
