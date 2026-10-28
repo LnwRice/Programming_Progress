@@ -79,7 +79,7 @@ int main() {
         player[current_player].x += d;
         if(player[current_player].x > n) {
             player[current_player].money += s;
-            player[current_player].x %= n + 1;
+            player[current_player].x %= (n + 1);
         }
         
         int x = player[current_player].x;
@@ -109,8 +109,6 @@ int main() {
             }
         }
         else if(action == 'Y' && player[current_player].money >= town[current_town].price) {
-            player[current_player].money -= town[current_town].price;
-
             string current_country = town[current_town].country;
             if(debug) cout << player[current_player].coun_tmp[town[current_town].country] << " " << town_in_country[current_country] << "\n";
 
@@ -119,9 +117,13 @@ int main() {
                 town[current_town].tier = 1;
                 player[current_player].coun_tmp[town[current_town].country]++;
                 player[current_player].occupied_town.push_back(current_town);
+
+                player[current_player].money -= town[current_town].price;
             }
             else if(town[current_town].oc == current_player && player[current_player].coun_tmp[town[current_town].country] == town_in_country[current_country]) {
                 town[current_town].tier++;
+
+                player[current_player].money -= town[current_town].price;
             }
         }
         

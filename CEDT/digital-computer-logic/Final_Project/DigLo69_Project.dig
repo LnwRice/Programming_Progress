@@ -6213,12 +6213,12 @@
       <elementName>Rectangle</elementName>
       <elementAttributes>
         <entry>
-          <string>Label</string>
-          <string>Input</string>
-        </entry>
-        <entry>
           <string>RectHeight</string>
           <int>31</int>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>Input</string>
         </entry>
         <entry>
           <string>RectWidth</string>
@@ -6521,11 +6521,11 @@
       <elementName>Multiplexer</elementName>
       <elementAttributes>
         <entry>
-          <string>Bits</string>
+          <string>Selector Bits</string>
           <int>2</int>
         </entry>
         <entry>
-          <string>Selector Bits</string>
+          <string>Bits</string>
           <int>2</int>
         </entry>
       </elementAttributes>
@@ -7035,12 +7035,12 @@
       <elementName>Rectangle</elementName>
       <elementAttributes>
         <entry>
-          <string>Label</string>
-          <string>Control</string>
-        </entry>
-        <entry>
           <string>RectHeight</string>
           <int>40</int>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>Control</string>
         </entry>
         <entry>
           <string>RectWidth</string>
@@ -7147,12 +7147,12 @@
       <elementName>Splitter</elementName>
       <elementAttributes>
         <entry>
-          <string>Input Splitting</string>
-          <string>14</string>
-        </entry>
-        <entry>
           <string>splitterSpreading</string>
           <int>3</int>
+        </entry>
+        <entry>
+          <string>Input Splitting</string>
+          <string>14</string>
         </entry>
         <entry>
           <string>Output Splitting</string>
@@ -8908,12 +8908,12 @@
       <elementName>Rectangle</elementName>
       <elementAttributes>
         <entry>
-          <string>Label</string>
-          <string>current load address to next load address</string>
-        </entry>
-        <entry>
           <string>RectHeight</string>
           <int>9</int>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>current load address to next load address</string>
         </entry>
         <entry>
           <string>RectWidth</string>
@@ -9244,12 +9244,12 @@ accA ← SP</string>
       <elementName>Splitter</elementName>
       <elementAttributes>
         <entry>
-          <string>Input Splitting</string>
-          <string>1*3</string>
-        </entry>
-        <entry>
           <string>splitterSpreading</string>
           <int>6</int>
+        </entry>
+        <entry>
+          <string>Input Splitting</string>
+          <string>1*3</string>
         </entry>
         <entry>
           <string>Output Splitting</string>
@@ -9543,12 +9543,12 @@ accB ← accA</string>
       <elementName>Splitter</elementName>
       <elementAttributes>
         <entry>
-          <string>Input Splitting</string>
-          <string>6</string>
-        </entry>
-        <entry>
           <string>splitterSpreading</string>
           <int>2</int>
+        </entry>
+        <entry>
+          <string>Input Splitting</string>
+          <string>6</string>
         </entry>
         <entry>
           <string>Output Splitting</string>
@@ -9837,12 +9837,12 @@ accB ← accA</string>
           <long>0</long>
         </entry>
         <entry>
-          <string>intFormat</string>
-          <intFormat>bin</intFormat>
-        </entry>
-        <entry>
           <string>Bits</string>
           <int>8</int>
+        </entry>
+        <entry>
+          <string>intFormat</string>
+          <intFormat>bin</intFormat>
         </entry>
       </elementAttributes>
       <pos x="240" y="1500"/>
@@ -10385,17 +10385,22 @@ accB ← accA</string>
           <string>isOutput</string>
         </entry>
       </elementAttributes>
-      <pos x="240" y="800"/>
+      <pos x="-40" y="800"/>
     </visualElement>
     <visualElement>
       <elementName>Or</elementName>
+      <elementAttributes/>
+      <pos x="260" y="780"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Ground</elementName>
       <elementAttributes>
         <entry>
-          <string>Inputs</string>
-          <int>3</int>
+          <string>rotation</string>
+          <rotation rotation="1"/>
         </entry>
       </elementAttributes>
-      <pos x="260" y="780"/>
+      <pos x="-20" y="800"/>
     </visualElement>
   </visualElements>
   <wires>
@@ -10560,8 +10565,8 @@ accB ← accA</string>
       <p2 x="2940" y="800"/>
     </wire>
     <wire>
-      <p1 x="240" y="800"/>
-      <p2 x="260" y="800"/>
+      <p1 x="-40" y="800"/>
+      <p2 x="-20" y="800"/>
     </wire>
     <wire>
       <p1 x="320" y="800"/>
