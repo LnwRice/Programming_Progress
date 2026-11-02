@@ -1,0 +1,50 @@
+"""CALL (0x1C), RET (0x1D), SSUM (0x3E), native multi-cycle Digital logic.
+State10 CALL commit; 11 RET commit; 12 SSUM loop; 14/15 sum high/low stores.
+PC increments in the original Execute stage; state10 therefore already sees PC+1.
+"""
+def configure(c):
+    c.block('CALL 1C / RET 1D / SSUM 3E: decode and states')
+    zero=c.const(0);one=c.const(1)
+    call=c.AND('executeEnable',c.eq('opcode',c.const(0x1C,6),6))
+    ret=c.AND('executeEnable',c.eq('opcode',c.const(0x1D,6),6))
+    ssum=c.AND('executeEnable',c.eq('opcode',c.const(0x3E,6),6))
+    call_commit=c.eq('currentState',c.const(10,4),4)
+    ret_commit=c.eq('currentState',c.const(11,4),4)
+    loop=c.eq('currentState',c.const(12,4),4)
+    hi=c.eq('currentState',c.const(14,4),4)
+    lo=c.eq('currentState',c.const(15,4),4)
+    empty=c.eq('SP',zero)
+    last=c.eq('sec.count',c.const(255))
+    c.block('CALL / RET: SP and PC writeback; return address is PC after Execute')
+    # PUSH return address: decrement SP in Execute; write memory in state10.
+    c.write('SP',c.OR(call,ret_commit),c.mux(call,c.add8('SP',one),c.sub8('SP',one)))
+    c.write('PC',c.OR(call_commit,ret_commit),c.mux(ret_commit,'operand','rRAMDataOut'))
+    c.block('SSUM: private index count and 16-bit accumulator tmp0; SP preserved')
+    # SSUM uses its own index and accumulator. Architectural registers/flags stay intact.
+    c.write('count',c.OR(ssum,loop),c.mux(ssum,c.add8('sec.count',one),'SP'))
+    x,y=c.alloc();extended=c.fresh()
+    c.add('Splitter',{'Input Splitting':'8,8','Output Splitting':'16'},x,y)
+    c.pin('rRAMDataOut',(x,y));c.pin(zero,(x,y+20));c.pin(extended,(x+20,y),True)
+    total=c.addsub('Add','sec.tmp0',extended,bits=16)
+    c.write('tmp0',c.OR(ssum,loop),c.mux(ssum,total,c.const(0,16),16))
+    c.block('RAM access: CALL push / RET read / SSUM scan and C-D result')
+    # One address port shared with old instructions and result output.
+    use=c.OR(call_commit,ret_commit,loop,hi,lo)
+    we=c.OR(call_commit,hi,lo)
+    addr=c.mux(loop,'SP','sec.count')
+    addr=c.mux(hi,addr,c.const(12));addr=c.mux(lo,addr,c.const(13))
+    byte=c.mux(lo,c.cut('sec.tmp0',16,8,8),c.cut('sec.tmp0',16,0,8))
+    data=c.mux(call_commit,byte,'PC')
+    c.OR(use,c.const(0,1),out='sec.ram.use')
+    c.OR(we,c.const(0,1),out='sec.ram.we')
+    c.mux(use,zero,addr,out='sec.ram.addr')
+    c.mux(use,zero,data,out='sec.ram.data')
+    c.block('Next state: 10 CALL, 11 RET, 12 SUM loop, 14 high, 15 low')
+    # Default completion returns Fetch. Loop explicitly retains state12 until index FF.
+    next_state=c.const(1,4)
+    next_state=c.mux(call,next_state,c.const(10,4),4)
+    next_state=c.mux(ret,next_state,c.const(11,4),4)
+    next_state=c.mux(ssum,next_state,c.mux(empty,c.const(12,4),c.const(14,4),4),4)
+    next_state=c.mux(loop,next_state,c.mux(last,c.const(12,4),c.const(14,4),4),4)
+    next_state=c.mux(hi,next_state,c.const(15,4),4)
+    c.write('state',c.OR(call,ret,ssum,call_commit,ret_commit,loop,hi,lo),next_state)
