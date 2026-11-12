@@ -29,3 +29,6 @@ int main() {
 
     return 0;
 }
+
+// unordered_map จะไวสุด
+// ใช้ binary search หา father[a], [b] ก็น่าจะไวกว่า map

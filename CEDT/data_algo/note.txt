@@ -1,2 +1,24 @@
 โจทย์ที่ควรทำซ้ำ
 d65_q1c_ice_cream 
+d62_q1b_grandfather ลองใช้ binary search
+d65_q2a_mitosis
+d63_q3a_queue_m2b
+d64_q3a_heap_kth
+d58_q3_list_replace
+d61_q2_splitlist
+
+คำสั่ง list น่ารู้
+mHeader->next = ค่าแรกใน list
+mFirst->data = ค่าแรกใน list
+
+CP Structure :
+CP::list<T> *tmp = new CP::list<T>(Size);
+
+สร้างเอง :
+struct Node {
+    T data;
+    Node *next;
+};
+Node *tmp = new Node;
+tmp->data = value;
+tmp->next = nullptr;
