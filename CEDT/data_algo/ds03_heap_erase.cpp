@@ -125,6 +125,74 @@ class priority_queue
     void erase(const T& v) {
       //erase v from the heap (if exists)
       //write your code here
+      //std::cout << "*";
+
+      /*/*
+      for(int i = 0; i < mSize; i++) {
+        std::cout << mData[i] << " ";
+      }
+      std::cout << "\n";
+      /**/
+
+      int idx, i, j;
+      for(idx = 0; idx < mSize; idx++) {
+        if(mData[idx] == v) {
+          break;
+        }
+      }
+      if(mData[idx] != v) return;
+
+      //std::cout << "*";
+      int prev = idx;
+      for(i = (idx - 1) / 2; i >= 0; i = (i-1) / 2) {
+        //std::cout << i;
+        T d = mData[i];
+        mData[i] = mData[prev];
+        mData[prev] = d;
+
+        prev = i;
+        if(i == 0) break;
+      }
+      //std::cout << mSize << "*";
+      //pop();
+      //return;
+      //------
+
+      mData[0] = mData[mSize - 1];
+      mData[mSize - 1] = 0;
+      mSize--;
+
+      /*/*
+      for(i = 0; i < mSize; i++) {
+        std::cout << mData[i] << " ";
+      }
+      /**/
+
+      //std::cout << "*";
+      for(i = 0; i < mSize; ) {
+        //std::cout << i;
+        int left = i*2 + 1, right = i*2 + 2, next = i;
+        if(mLess(mData[i], mData[left])) {
+          next = left;
+        }
+        if(mLess(mData[i], mData[right])) {
+          next = right;
+        }
+        if(next == i) {
+          break;
+        }
+
+        T d = mData[i];
+        mData[i] = mData[next];
+        mData[next] = d;
+        i = next;
+      }
+
+      /*/*
+      for(i = 0; i < mSize; i++) {
+        std::cout << mData[i] << " ";
+      }
+      /**/
     }
 
     void check_and_print() {

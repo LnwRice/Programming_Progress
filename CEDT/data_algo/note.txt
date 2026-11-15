@@ -6,6 +6,8 @@ d63_q3a_queue_m2b
 d64_q3a_heap_kth
 d58_q3_list_replace
 d61_q2_splitlist
+d57_q3_zuma
+ds03_heap_erase
 
 คำสั่ง list น่ารู้
 mHeader->next = ค่าแรกใน list
@@ -22,3 +24,20 @@ struct Node {
 Node *tmp = new Node;
 tmp->data = value;
 tmp->next = nullptr;
+
+
+tree :
+struct node {
+    int data;
+    node *left;
+    node *right;
+};
+node *root = nullptr;
+
+รูปแบบ	ประโยชน์
+Preorder (Root → Left → Right)	คัดลอกต้นไม้ หรือบันทึกโครงสร้างโดยประมวลผล Parent ก่อน Child
+Inorder (Left → Root → Right)	อ่านข้อมูลใน BST จากน้อยไปมาก
+Postorder (Left → Right → Root)	ลบต้นไม้ทั้งต้น โดยลบ Child ก่อน Parent
+
+
+map_bst = map ที่จัดลำดับความสำคัญตาม key
