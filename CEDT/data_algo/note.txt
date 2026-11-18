@@ -8,6 +8,16 @@ d58_q3_list_replace
 d61_q2_splitlist
 d57_q3_zuma
 ds03_heap_erase
+d63_q3a_rank_in_heap
+d64_q4a_list_merge (ง่าย)
+ex00e5 (ไม่ได้ติดบัคอะไร แค่เผื่อลองใช้วิธีอื่น)
+a66_q1a_day_cover (ลองไม่ใช้ bitset ลูปไล่จากน้อยไปมาก)
+a66_q2a_insertion_count (มีหลายวิธีมาก, เผลอฟังเฉลยก่อนได้อ่านโจทย์ ควรลองตีโจทย์ใหม่)
+
+ยังไม่ได้ทำ
+d59_q3_bst_split	
+d61_q2_imbalance	<-- ไม่จำเป็นต้องทำ เรื่อง AVL เราไม่ใช้ใน class นี้ครับ
+ds04_best_bst	<-- ไม่จำเป็นต้องทำ เรื่อง AVL เราไม่ใช้ใน class นี้ครับ
 
 คำสั่ง list น่ารู้
 mHeader->next = ค่าแรกใน list
