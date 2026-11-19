@@ -3,7 +3,7 @@
 #include "student.h"
 
 int main() {
-  std::ios_base::sync_with_stdio(false);
+  // std::ios_base::sync_with_stdio(false);
   std::cin.tie(0);
 
   CP::map_bst<int, int> m;

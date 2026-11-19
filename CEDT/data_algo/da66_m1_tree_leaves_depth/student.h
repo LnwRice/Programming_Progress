@@ -7,13 +7,18 @@
 template <typename KeyT, typename MappedT, typename CompareT>
 long long CP::map_bst<KeyT, MappedT, CompareT>::my_recur(node* n, size_t aux) {
   // you may use this function
-  if(n == NULL) return aux - 1;
-  node *left = n->left, *right = n->right;
-  long long l = 0, r = 0;
-  l = my_recur(left, aux + 1);
-  r = my_recur(right, aux + 1);
+  // โจทย์ต้องการผลรวมความลึกของปมใบ...
+  // std::cout << (n->data).first << " " << aux << "\n";
+  if(n == NULL) return 0;
+  if(n->left == NULL && n->right == NULL) {
+    // std::cout << (n->data).first << "\n";
+    // std::cout << aux << "\n";
+    return aux;
+  }
 
-  return std::max(l, r);
+  long long sum = my_recur(n->left, aux + 1) + my_recur(n->right, aux + 1);
+  // std::cout << n->data.first << " " << sum << "\n";
+  return sum;
 }
 
 template <typename KeyT, typename MappedT, typename CompareT>

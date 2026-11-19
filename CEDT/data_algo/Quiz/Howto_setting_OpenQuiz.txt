@@ -1,0 +1,11 @@
+1. Download OpenQuiz.ps1
+2. Copy as path
+3. Win + R -> พิมพ์ taskschd.msc
+4. เลือก Create Task
+5. setting ตามภาพ (general.png -> trigger1.png -> trigger2.png -> action.png -> condition.png)
+
+test:
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "PATH_TO_YOUR_OpenQuiz.ps1" -Test
+
+Ex.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\iamto\Desktop\Programming Progress\CEDT\data_algo\Quiz\OpenQuiz.ps1" -Test
