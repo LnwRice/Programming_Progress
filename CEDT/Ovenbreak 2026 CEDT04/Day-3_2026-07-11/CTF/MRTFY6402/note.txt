@@ -1,0 +1,31 @@
+tile9 -> 0
+tile10 -> 3
+tile12 -> 12
+tile13 -> 16
+tile5 -> 10
+
+tile0 -> 2 / 4 / 13
+tile1 -> 5 / 6 / 9
+tile2 -> 5 / 6 / 9
+tile3 -> 5 / 6 / 9
+
+tile4 -> 11 / 14
+tile11 -> 11 / 14
+
+tile6 -> 1 / 7 / 8
+tile7 -> 2 / 4 / 13
+tile8 -> 1 / 7 / 8
+
+
+สรุป
+tile4 -> 11
+tile11 -> 14
+tile6 -> 7
+tile1 -> 6
+tile0 -> 13
+tile3 -> 9
+tile2 -> 5
+tile7 -> 2
+tile14 -> 8
+tile15 -> 4
+tile8 -> 1

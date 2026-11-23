@@ -4,6 +4,10 @@
 4. เลือก Create Task
 5. setting ตามภาพ (general.png -> trigger1.png -> trigger2.png -> action.png -> condition.png)
 
+Edit*
+action.png 
+-NoProfile -ExecutionPolicy Bypass -File "PATH_TO_YOUR_OpenQuiz.ps1"
+
 test:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "PATH_TO_YOUR_OpenQuiz.ps1" -Test
 

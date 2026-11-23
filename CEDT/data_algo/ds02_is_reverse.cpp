@@ -192,6 +192,10 @@ class vector
 
     bool isReverse(const vector<T> &other) const {
       //write your code only in this function
+      if(mSize != other.mSize) return false;
+      for(int i = 0, j = other.mSize - 1; i < mSize && j >= 0; i++, j--) {
+        if(mData[i] != other.mData[j]) return false;
+      }
       return true;
     }
 };

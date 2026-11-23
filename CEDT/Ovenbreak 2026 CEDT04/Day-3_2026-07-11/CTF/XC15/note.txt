@@ -1,0 +1,3 @@
+Alpha01->Bravo02->Charlie03
+
+Alpha01->Bravo02->Charlie03->Delta04->Echo05->Amber27->Granite33->Atlas53->Blaze54->Comet55->Draco56->Eagle57->Falcon58->Galaxy59->Hunter60->Legend64->Apollo79->Ranger70
