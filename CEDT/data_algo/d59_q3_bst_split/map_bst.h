@@ -265,10 +265,18 @@ class map_bst
 
     void print_node(node *n,size_t depth) {
       if (n != NULL) {
-        if (n->right != NULL && n->right->parent != n)
+        if (n->right != NULL && n->right->parent != n) {
           std::cout << "parent of " << n->right->data.first << std::endl;
-        if (n->left != NULL && n->left->parent != n)
+          //rice edit
+          if(n->right->parent == NULL) std::cout << "is NULL\n";
+          else std::cout << "is " << n->right->parent->data.first << "\n";
+        }
+        if (n->left != NULL && n->left->parent != n) {
           std::cout << "parent of " << n->left->data.first << std::endl;
+          //rice edit
+          if(n->left->parent == NULL) std::cout << "is NULL\n";
+          else std::cout << "is " << n->left->parent->data.first << "\n";
+        }
         print_node(n->right,depth+1);
         for (size_t i = 0;i < depth;i++) std::cout << "  ";
         std::cout << " " << n->data.first << ":" << n->data.second << std::endl;

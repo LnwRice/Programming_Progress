@@ -11,9 +11,9 @@
 
 
 int main() {
-  ///std::vector<int> v = {10, 20, 30, 40, 50, 60, 70, 80};
+  // std::vector<int> v = {10, 20, 30, 40, 50, 60, 70, 80};
   std::vector<int> v = {30, 70, 40, 20, 10, 80, 50, 60, 90, 100};
-  //std::reverse(v.begin(),v.end());
+  std::reverse(v.begin(),v.end());
 
 
   // add value from v to m
@@ -27,15 +27,34 @@ int main() {
   m1.print();
   m2 = m1.split(val);
 
+  // rice cout
+  printf("AFTER SPLIT\n");
+  m1.print();
+  m2.print();
+
   //check
   bool ok = true;
   for (auto &x : v) {
     if (x < val && (m1.find(x) == m1.end() || m2.find(x) != m2.end()) ) {
       ok = false;
+
+      //rice cout
+      std::cout << x << " *1 \n";
+      if(m1.find(x) == m1.end()) {
+        std::cout << "m1 don't have x\n";
+      }
+      if(m2.find(x) != m2.end()) {
+        std::cout << "m2 have x\n";
+      }
+
       break;
     }
     if (x >= val && (m2.find(x) == m2.end() || m1.find(x) != m1.end() ) ) {
       ok = false;
+
+      //rice cout
+      std::cout << x << " *2 \n";
+
       break;
     }
   }

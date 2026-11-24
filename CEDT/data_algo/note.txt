@@ -13,13 +13,20 @@ d64_q4a_list_merge (ง่าย)
 ex00e5 (ไม่ได้ติดบัคอะไร แค่เผื่อลองใช้วิธีอื่น)
 a66_q1a_day_cover (ลองไม่ใช้ bitset ลูปไล่จากน้อยไปมาก)
 a66_q2a_insertion_count (มีหลายวิธีมาก, เผลอฟังเฉลยก่อนได้อ่านโจทย์ ควรลองตีโจทย์ใหม่)
+d59_q3_bst_split (บัคกระจุย ต่อนู่นต่อนี่ผิด เดวลืมนู่นเดวลืมนี่ ลองเขียนอีกทีเถอะ เฮ้อ)
+a64_q1_lawn_mowing
 
-ยังไม่ได้ทำ
-d59_q3_bst_split	
-d61_q2_imbalance	<-- ไม่จำเป็นต้องทำ เรื่อง AVL เราไม่ใช้ใน class นี้ครับ
-ds04_best_bst	<-- ไม่จำเป็นต้องทำ เรื่อง AVL เราไม่ใช้ใน class นี้ครับ
+ยังไม่ได้ทำ	
+d61_q2_imbalance    <-- ไม่จำเป็นต้องทำ เรื่อง AVL เราไม่ใช้ใน class นี้ครับ
+ds04_best_bst	    <-- ไม่จำเป็นต้องทำ เรื่อง AVL เราไม่ใช้ใน class นี้ครับ
+da66_m1_line_monopoly
+da67_m2_dungeon
+da67_m2_queue_insert_shuffle
+da67_m2_list_zigzag
+da67_m2_bst_parity_score
 
-คำสั่ง list น่ารู้
+
+คำสั่ง CP::list น่ารู้ (version สุดท้าย)
 mHeader->next = ค่าแรกใน list
 mFirst->data = ค่าแรกใน list
 
