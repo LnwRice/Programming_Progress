@@ -15,6 +15,10 @@ a66_q1a_day_cover (ลองไม่ใช้ bitset ลูปไล่จา�
 a66_q2a_insertion_count (มีหลายวิธีมาก, เผลอฟังเฉลยก่อนได้อ่านโจทย์ ควรลองตีโจทย์ใหม่)
 d59_q3_bst_split (บัคกระจุย ต่อนู่นต่อนี่ผิด เดวลืมนู่นเดวลืมนี่ ลองเขียนอีกทีเถอะ เฮ้อ)
 a64_q1_lawn_mowing
+ex03e1_lcs 
+ex05m1_cycle
+ex05m2_connection
+ex06e1_cable (ฝึก MST)
 
 ยังไม่ได้ทำ	
 d61_q2_imbalance    <-- ไม่จำเป็นต้องทำ เรื่อง AVL เราไม่ใช้ใน class นี้ครับ
@@ -24,6 +28,10 @@ da67_m2_dungeon
 da67_m2_queue_insert_shuffle
 da67_m2_list_zigzag
 da67_m2_bst_parity_score
+a60a_q3_component
+a62_q2a_line_graph
+a59_q3_cycle
+a62_q2a_pandemic
 
 
 คำสั่ง CP::list น่ารู้ (version สุดท้าย)
