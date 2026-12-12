@@ -19,6 +19,9 @@ ex03e1_lcs
 ex05m1_cycle
 ex05m2_connection
 ex06e1_cable (ฝึก MST)
+ex06e2_shortest
+da66_f2_grid_loop
+da66_f2_new_game_plus
 
 ยังไม่ได้ทำ	
 d61_q2_imbalance    <-- ไม่จำเป็นต้องทำ เรื่อง AVL เราไม่ใช้ใน class นี้ครับ
@@ -32,6 +35,11 @@ a60a_q3_component
 a62_q2a_line_graph
 a59_q3_cycle
 a62_q2a_pandemic
+ex06m2_exchange
+ex06e3_columbia
+a58_q3_p3a_hacking
+a65_q3a_expressway
+da66_f1_buffet_flight
 
 
 คำสั่ง CP::list น่ารู้ (version สุดท้าย)
